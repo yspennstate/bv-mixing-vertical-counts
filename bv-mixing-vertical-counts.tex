@@ -1,0 +1,2052 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{longtable,booktabs,array}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{xurl}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\title[A vertical frequency count]
+{A bounded variation mixing bound under a vertical frequency count}
+
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim
+Benin School of Computer Science and Engineering, The Hebrew University
+of Jerusalem, Jerusalem, Israel. Work done while in research partnership
+with Axia (BRAG Research Partnership).}
+
+\date{January 2027}
+\subjclass[2020]{42B05, 42B15, 35Q49}
+\keywords{Fej\'er kernel, Fourier coefficients of measures,
+bounded variation, incompressible transport, geometric mixing}
+
+\pagestyle{headings}
+
+\begin{document}
+
+\begin{abstract}
+We give a sufficient condition on the Fourier coefficients of a
+divergence-free velocity on the two-torus for logarithmic mixing cost.
+In a horizontal band of size \(H\), at most \(D\) frequency pairs
+may lie in any vertical interval of length \(H\). The vertical
+frequencies may have arbitrary residues. We prove a summability
+estimate on the scales at which the squared Fourier coefficients of
+the filtered vertical derivative depart from constant density on an
+interval. The proof uses a translated Fej\'er kernel and a scalar
+estimate for finite complex measures. Suppose that the occupied
+frequencies satisfy \(|l|\ge h\) for \(h>0\) and that the departures
+recur with bounded gaps in every nonzero filtered band. If the
+population bound, cutoff, discrepancy parameters and gap bound
+are uniform in the band and time, the integrated spatial variation
+together with the initial stripe boundary contribution bounds
+the area of centers whose terminal balls contain positive mass
+of both colors multiplied by the number of dyadic scales.
+An explicit family of velocities satisfies these hypotheses with at
+most two frequency pairs in each interval, although the vertical
+derivative of the first component is not absolutely continuous.
+\end{abstract}
+
+\maketitle
+\markboth{A vertical frequency count}{A vertical frequency count}
+
+\section{Introduction}\label{sec:intro}
+
+The cost of mixing a half-torus stripe depends on the class of
+velocities allowed. Here the stripe is mixed at scale
+\(\varepsilon\) if every ball of radius \(\varepsilon\) holds a
+fixed proportion of each color at the final time, and the cost is the
+integral over time of the total variation of the spatial derivative
+of the velocity. Bressan \cite{Bressan} conjectured that the cost is
+at least a constant times \(\log(1/\varepsilon)\). Crippa and
+De Lellis \cite{CL} proved such a bound when this derivative is
+measured in \(L^p\) for some \(p>1\). Had\v{z}i\'c, Seeger, Smart
+and Street \cite[Corollary~1.2]{HSSS} replaced \(L^p\) by the local
+Hardy space \(h^1\), and Cooperman
+\cite[Theorem~1 of arXiv:2206.14239v1]{Coo} proved the bound for
+shear flows in \(W^{1,1}\) whose direction may change in time.
+
+On the negative side, Bou-Rabee and Cooperman
+\cite[Theorem~1.2]{BC} constructed smooth incompressible velocities
+of cost at most a constant times \(M\) that mix at scale
+\(\exp(-M\log M)\). Thus a logarithmic lower bound for the cost
+cannot hold for general incompressible velocities.
+Leccese \cite[Theorem~1.1]{Lec} proved lower bounds for
+divergence-free velocities of bounded variation under prescribed
+lower bounds on the fractions of both colors in every terminal
+ball. At a fixed radius, continuity of ball masses and compactness
+give positive minima if both colors occur at every center.
+Positivity alone gives no prescribed lower bound uniform over
+configurations and scales. Thus the fraction hypothesis in
+\cite[Theorem~1.1]{Lec} does not give the estimate sought here.
+Leccese \cite[Section~4.1]{Lec} uses a weighted minimum of ball
+masses and selects active pairs. Under our spectral hypotheses
+we bound the corresponding integral for capped ball masses
+uniformly in the cap. This permits passage to the indicator of
+positive mass.
+
+We prove such a bound under a cone condition, a uniform bound on the
+number of frequency pairs in each vertical interval of the
+horizontal band width, and a recurrence condition.
+Theorem~\ref{thm:main} first bounds the sum of the energies
+at scales where their spectral measures depart from constant
+density. If these scales recur with uniformly bounded gaps, the
+theorem gives a logarithmic cost bound for terminal balls containing
+positive mass of each color. The population bound, the recurrence
+length, the cutoff and the parameters of the interval test are
+common to all bands and almost all times.
+
+The cone condition also appears in \cite{Sh}, with a different
+second hypothesis: in each horizontal octave the frequencies are
+covered by pairwise nonparallel discrete lines and a remainder
+controlled by additive energy, with a bound on the total cost.
+The proof there projects the frequencies along those lines, and a
+count in each vertical interval supplies no lines.
+No recurrence is assumed there, and \cite[Theorem~1.1]{Sh} bounds
+the same quantity by the variation weighted with that bound.
+Neither theorem contains the other. The parabolic supports of
+\cite[Proposition~5.1]{Sh} satisfy the line condition with a fixed
+bound, but a vertical interval of length \(H=L^2\) contains \(L\) of
+their points at the parameter \(L\), so no population bound \(D\)
+serves them all. In the other direction,
+Proposition~\ref{prop:example} gives velocities with \(D=2\) and a
+detected interval at every scale. At the times when such a velocity
+is not zero, its frequencies admit no finite bound in the line
+condition, the vertical derivative of its first component is not
+absolutely continuous and it is not a shear, so the theorems of
+\cite{CL}, \cite{HSSS} and \cite{Coo} quoted above do not apply to
+them either.
+
+The main analytic question is how to apply a one-dimensional
+estimate at the vertical scale \(HJ\) when the vertical frequencies
+in a band of size \(H\) need not be multiples of a common integer.
+We multiply a vertical slice by a translated Fej\'er kernel of
+order \(1+\lfloor\beta H\rfloor\), where \(\beta=c_R\epsilon\).
+Averaging independently over the horizontal coordinate and the
+translation eliminates all cross terms between distinct frequency
+pairs. In the notation of Sections~\ref{sec:model}
+and~\ref{sec:fejer}, this gives
+\[
+ \bar\nu_s=\frac{L_M}{H}\,\mu_J*\pi_s,\qquad
+ \operatorname{supp}\pi_s\subset[-\beta/J,\beta/J],
+ \qquad s=\frac1{HJ}.
+\]
+The support bound allows us to enlarge or trim the detecting
+interval. The resulting marked-scale estimate is
+\[
+ \sum_{J\ \text{marked}}A_J
+ \le C_{\psi,R}\sqrt D\,\epsilon^{-9/2}\log(2/\epsilon)V .
+\]
+This estimate requires no recurrence. Absolute summation over
+all scales in Proposition~\ref{prop:octave} requires a further
+step, since the interval test need not detect every scale.
+Recurrence bounds the gaps between detected scales.
+Proposition~\ref{prop:contact} gives a static comparison for
+pairs selected by the ball masses of a single color density.
+The transport estimate requires this comparison uniformly over
+all \(0\le g\le1\) of mass \(1/2\), all \(0<b<1/2\), all
+\(0<r\le2^{-10}\) and all smooth spatial probability
+convolutions of the velocity, with the original variation budget.
+Section~\ref{sec:evolution} removes the spatial smoothing at
+fixed cap before letting the cap tend to zero.
+
+Stolyarov \cite[Theorem~1.2]{Sto} characterized an endpoint
+potential estimate on closed translation- and dilation-invariant
+spaces by the exclusion of nonzero point charges. The criterion
+of \cite[Theorem~1.2]{Sto} does not bound the exceptional scales
+of an individual measure that may have atoms.
+Lemma~\ref{lem:scalar} permits such measures and tests their
+spectral discrepancy separately at each scale.
+
+\section{Model}\label{sec:model}
+
+Write \phantomsection\label{nt:T}\(\mathbb T=\mathbb R/\mathbb Z\),
+where \(\mathbb R\) is the real line and \(\mathbb Z\) the integers.
+Use normalized Haar measure on the circle and product measure
+on \(\mathbb T^2\).
+\phantomsection\label{nt:coordinates}
+The spatial coordinates are \((x,t)\), also written
+\((x_1,x_2)\), with \phantomsection\label{nt:xone}\(x_1\)
+horizontal and \phantomsection\label{nt:xtwo}\(x_2\) vertical.
+\phantomsection\label{nt:time}
+Evolution time is \(\tau\in[0,1]\).
+Put \phantomsection\label{nt:char}\(e(a)=\exp(2\pi i a)\),
+where \(i^2=-1\) and \(\pi\) is the circle constant.
+We use \phantomsection\label{nt:fourier}\(\widehat{\cdot}\)
+for the Fourier transform. The coefficient at
+\((h,l)\in\mathbb Z^2\), the integer frequency lattice, is the
+integral against \(e(-hx-lt)\), with the corresponding convention
+on the circle and the line.
+The \phantomsection\label{nt:dyadic}positive dyadic integers
+are \(2^j\) for integers \(j\ge0\).
+Throughout, \phantomsection\label{nt:constants}positive constants
+\(C,c\) may change at each occurrence. Subscripts specify
+dependence, as in \(C_R,c_R,c'_R,c''_R,C_\psi,C_{\psi,R}\)
+and \(C_N\). We use \(\log\) for the natural logarithm and
+\(\log_2\) for the logarithm to base two. The symbols
+\(\lfloor\cdot\rfloor\) and \(\lceil\cdot\rceil\) denote the
+floor and ceiling.
+
+Let \phantomsection\label{nt:u}\(u=(u_1,u_2)\) be real,
+distributionally divergence free, and in
+\phantomsection\label{nt:Lone}\(L^1([0,1];BV(\mathbb T^2;\mathbb R^2))\).
+Here \(L^1\) denotes integrability of the norm,
+\phantomsection\label{nt:BV}\(BV\) denotes bounded variation
+and \phantomsection\label{nt:plane}\(\mathbb R^2\) is the
+Euclidean plane.
+At a fixed time write \phantomsection\label{nt:V}
+\(u_\tau=u(\tau,\cdot)\), denote its spatial derivative by
+\(Du_\tau\), and set
+\[
+ V=|Du_\tau|_F(\mathbb T^2),
+\]
+where the variation of the matrix-valued spatial derivative uses
+the Frobenius norm.
+We use \phantomsection\label{nt:operators}\(\partial_\tau\)
+for the time derivative, \(\partial_1,\partial_2\) for the spatial
+derivatives, \(\partial_t=\partial_2\) in the coordinates \((x,t)\),
+\(\operatorname{div}\) for spatial divergence and \(\mathbf1\)
+for an indicator.
+Let \phantomsection\label{nt:f}\(0\le f\le1\) be a distributional
+solution, weakly continuous in time against smooth spatial test
+functions, of
+\begin{equation}\label{eq:transport}
+ \partial_\tau f+\operatorname{div}(uf)=0,\qquad
+ f(0,x,t)=\mathbf1_{\{0<x<1/2\}} .
+\end{equation}
+Both colors \(f\) and \(1-f\) have mass \(1/2\) at every time,
+by testing with spatial constants.
+
+Call \phantomsection\label{nt:occupied}a pair \((h,l)\) occupied
+if the velocity coefficient \(\widehat u(h,l)\ne0\).
+Its components are \(\widehat u_1(h,l)\) and \(\widehat u_2(h,l)\).
+\phantomsection\label{nt:H}
+For every positive dyadic integer \(H\) consider the band
+\(H/2<h<2H\).
+Fix \phantomsection\label{nt:D}a population bound \(D\ge1\)
+independent of the band and the time. Assume that at almost every
+time the following hold simultaneously.
+\begin{enumerate}
+\item Every occupied pair with \(h>0\) satisfies \(|l|\ge h\).
+\item In each band at most \(D\) occupied pairs have their vertical
+coordinate in any given half-open interval of length \(H\).
+\end{enumerate}
+There is no restriction on \(h=0\). Reality supplies the reflected
+conditions for \(h<0\).
+
+Fix \phantomsection\label{nt:psi}\(\psi\in C_c^\infty((1/2,2))\)
+equal to one on \([3/4,3/2]\), where
+\phantomsection\label{nt:smoothcompact}\(C_c^\infty\) denotes
+smooth functions with compact support.
+\phantomsection\label{nt:bcoef}
+In one band set \(b_{h,l}=\psi(h/H)2\pi i l\widehat u_1(h,l)\).
+Write \phantomsection\label{nt:dcoef}
+\(d_l^2=\sum_h|b_{h,l}|^2\), with \(d_l\ge0\).
+For \phantomsection\label{nt:J}\(J=2^j\), \(j\ge0\), the
+vertical frequency scale is \phantomsection\label{nt:HJ}\(HJ\).
+Set \phantomsection\label{nt:s}\(s=1/(HJ)\).
+Define \phantomsection\label{nt:AJ}the band energy \(A_J\ge0\)
+through its square \(A_J^2\), and
+\phantomsection\label{nt:mu}the locally finite measure \(\mu_J\), by
+\begin{equation}\label{eq:band}
+ A_J^2=\frac{2\pi}{J}\sum_l e^{-4\pi s|l|}d_l^2,\qquad
+ \mu_J=\frac1J\sum_l d_l^2\delta_{sl}.
+\end{equation}
+Here \phantomsection\label{nt:pointmass}\(\delta_z\) denotes
+unit mass at the real point \(z\).
+
+Fix a test radius \phantomsection\label{nt:R}\(R\ge2\) and
+a tolerance \phantomsection\label{nt:epsilon}\(0<\epsilon\le1/2\).
+Call \phantomsection\label{nt:mark}\(J\) marked if \(A_J>0\)
+and there is an interval \(I\subset[-R,R]\) such that
+\begin{equation}\label{eq:mark}
+ \big|\mu_J(I)-|I|A_J^2\big|\ge\epsilon A_J^2 .
+\end{equation}
+Either endpoint may be included or omitted. The notation \(|I|\)
+means length.
+\phantomsection\label{nt:k}
+The recurrence condition with integer \(k\ge1\) means that in
+every nonzero filtered band each block of \(k\) consecutive
+nonnegative indices \(j\) contains a mark. This includes the first
+block. The same \(k,R,\epsilon,\psi,D\) are used at almost every
+time and in every band.
+
+Let \phantomsection\label{nt:ball}\(B_\rho(x)\) be the open
+ball of radius \(\rho\) in the flat torus. In spatial integrals
+\(x\) is the center and \(y=(y_1,y_2)\) a second point, with
+\phantomsection\label{nt:yone}\(y_1\) its horizontal coordinate
+and \phantomsection\label{nt:ytwo}\(y_2\) its vertical coordinate.
+Write \(|y-x|\) for their torus distance and use absolute value
+for the measure of a measurable set.
+\phantomsection\label{nt:spatial}
+For a spatial radius \(\varepsilon>0\), let
+\phantomsection\label{nt:eta}
+\(\eta\) be the area of the set of centers \(x\) for which
+\[
+ 0<\int_{B_\varepsilon(x)} f(1,y)\,dy
+      <|B_\varepsilon(x)|.
+\]
+The parameters \(\epsilon\) and \(\varepsilon\) have different roles.
+
+\begin{theorem}\label{thm:main}
+At each time satisfying the spectral hypotheses, in each band,
+\begin{equation}\label{eq:marked}
+ \sum_{J\ \text{marked}} A_J
+ \le C_{\psi,R}\sqrt D\,\epsilon^{-9/2}
+                    \log(2/\epsilon)V .
+\end{equation}
+This estimate requires no recurrence. Under the recurrence condition,
+for every dyadic radius \(4\varepsilon\le r\le2^{-10}\),
+\begin{equation}\label{eq:action}
+ \eta\left(1+\left\lfloor
+      \log_2\frac r{4\varepsilon}\right\rfloor\right)
+ \le C\left(r+\int_0^1 |Du_\tau|_F(\mathbb T^2)\,d\tau\right),
+\end{equation}
+where \(C\) depends only on \(D,k,\psi,R,\epsilon\).
+\end{theorem}
+
+Here and below \phantomsection\label{nt:r}a dyadic radius \(r\)
+is a power of two.
+If every terminal ball contains positive mass of both colors,
+take \(r=2^{-10}\) and \(\eta=1\). For sufficiently small
+\(\varepsilon\) the action is then at least
+\(c\log(1/\varepsilon)\).
+
+\section{An interval test for a complex measure}\label{sec:scalar}
+
+Let \phantomsection\label{nt:sigma}\(\sigma\) be a finite
+complex measure on \(\mathbb T\),
+with total variation \(\|\sigma\|\).
+The \phantomsection\label{nt:poisson}Poisson kernel \(P_v\)
+at length \(v>0\) has Fourier coefficients \(e^{-2\pi v|n|}\),
+where \(n\in\mathbb Z\) is the circle frequency. We write
+\(\widehat\sigma(n)\) for the Fourier coefficient of the measure.
+Put \phantomsection\label{nt:smoothed}\(\sigma_v=P_v*\sigma\),
+where \phantomsection\label{nt:conv}\(*\) denotes convolution
+on the indicated group. At length \(s\) the Poisson kernel is
+\phantomsection\label{nt:Ps}\(P_s\) and the smoothed measure is
+\phantomsection\label{nt:sigmas}\(\sigma_s=P_s*\sigma\).
+Put \phantomsection\label{nt:weight}
+\(w(\xi)=2\pi e^{-4\pi|\xi|}\) for the real frequency \(\xi\).
+This weight has integral one on the line.
+For \phantomsection\label{nt:scalarenergy}
+\(s=1,1/2,1/4,\ldots\), define \(a_s\ge0\) through \(a_s^2\)
+and define \phantomsection\label{nt:nu}\(\nu_s\) by
+\begin{equation}\label{eq:scalarenergy}
+ a_s^2=2\pi s\|\sigma_s\|_2^2
+      =\int w\,d\nu_s,\qquad
+ \nu_s=s\sum_{n\in\mathbb Z}|\widehat\sigma(n)|^2\delta_{sn}.
+\end{equation}
+We use \phantomsection\label{nt:norms}\(\|\cdot\|_p\)
+for the \(L^p\) norm, \(1\le p\le\infty\), with Haar or
+Lebesgue measure on the indicated domain.
+
+\begin{lemma}\label{lem:scalar}
+Let \(R\ge1\) and \(0<\epsilon\le1/2\).
+Call \phantomsection\label{nt:exceptional}\(s\) exceptional
+if \(a_s>0\) and some interval
+\(I\subset[-R,R]\) satisfies
+\[
+ \big|\nu_s(I)-|I|a_s^2\big|\ge\epsilon a_s^2 .
+\]
+Then
+\begin{equation}\label{eq:scalar}
+ \sum_{s\ \text{exceptional}}a_s
+ \le C_R\epsilon^{-3}\log(2/\epsilon)\|\sigma\|.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix an exceptional \(s\).
+\phantomsection\label{nt:phi}
+There is a real smooth function \(\phi\) supported in
+\([-R-1,R+1]\) such that
+\begin{equation}\label{eq:test}
+ \begin{split}
+ |\phi|&\le1,\qquad \|\phi'\|_1\le C,\qquad
+                  \|\phi''\|_1\le C/\epsilon,\\
+ \int\phi\,d\nu_s-a_s^2\int\phi
+             &\ge(3\epsilon/4)a_s^2 .
+ \end{split}
+\end{equation}
+For an excess, enlarge the interval by \(\epsilon/16\) at each
+end and convolve its indicator with a smooth nonnegative
+probability density supported in
+\([-\epsilon/32,\epsilon/32]\), obtained by dilation of a fixed
+bump. This majorizes the original indicator. For a deficit,
+shrink by the same amount, convolve and change the sign.
+A deficit requires \(|I|\ge\epsilon\). The change in length is
+\(\epsilon/8\). The derivative bounds follow by differentiating
+the interval indicator first, which gives two signed point masses.
+
+Take \phantomsection\label{nt:smallscale}\(0<t\le s/2\)
+in this proof. Write \phantomsection\label{nt:sigmat}
+\(\sigma_t=P_t*\sigma\), where
+\phantomsection\label{nt:Pt}\(P_t\) is the Poisson kernel at
+length \(t\). Define \phantomsection\label{nt:at}\(a_t\ge0\)
+by \(a_t^2=2\pi t\|\sigma_t\|_2^2\).
+\phantomsection\label{nt:delta}
+Choose \(0<\delta<1/8\) below and put
+\phantomsection\label{nt:d}
+\(d=\delta t/s\),
+\phantomsection\label{nt:Dzero}
+\(D_0=1-d\),
+\phantomsection\label{nt:rzero}
+\(r_0=(1-\delta)t/s\) and
+\phantomsection\label{nt:gscalar}\(g=\sigma_{\delta t}\),
+with Fourier coefficients \(\widehat g(n)\).
+Set \phantomsection\label{nt:m}
+\(m=\int\phi(\xi)e^{4\pi d|\xi|}\,d\xi\), where
+\(e^{4\pi d|\xi|}\) compensates for the smoothing.
+\phantomsection\label{nt:Haux}
+The real symbol
+\[
+ H_0(\xi)=\phi(\xi)e^{4\pi d|\xi|}
+                   -m\,2\pi D_0e^{-4\pi D_0|\xi|}
+\]
+has integral zero.
+Its \phantomsection\label{nt:Baux}inverse Fourier transform
+\(B(u)=\int H_0(\xi)e(u\xi)\,d\xi\), with real argument \(u\),
+has real part \(\operatorname{Re} B(u)\). With
+\phantomsection\label{nt:usquare}\(u^2\) the squared distance
+from the origin, the bounds are
+\begin{equation}\label{eq:Bbounds}
+ |\operatorname{Re} B(u)|\le C_Ru^2,\qquad
+ |B(u)|\le C_R|u|,\qquad
+ |B(u)|\le\frac{C_R}{\epsilon(1+u^2)} .
+\end{equation}
+Indeed, subtract one from the character and use the first
+absolute moment for the second bound. For the first bound use
+\(|1-\cos v|\le v^2/2\) and the second absolute moment.
+Both moments are bounded in terms of \(R\).
+The symbol is continuous at zero, the jump of its first derivative
+is bounded by \(C_R\), and the integrals of its absolute second
+derivative on the two half-lines sum to at most \(C_R/\epsilon\)
+by \eqref{eq:test}. Two integrations by parts give the last
+estimate for \(|u|\ge1\). For smaller \(u\) use \(\|H_0\|_1\le C_R\).
+
+The positive exponential in \(H_0\) cancels the smoothing in
+\(|\widehat g(n)|^2\). Since \(D_0s+\delta t=s\),
+\begin{equation}\label{eq:compensated}
+ s\sum_n H_0(sn)|\widehat g(n)|^2
+ =\int\phi\,d\nu_s-mD_0a_s^2
+ \ge(\epsilon/2)a_s^2
+\end{equation}
+when \(\delta\le c_R\epsilon\). In fact
+\(|mD_0-\int\phi|\le C_R\delta\) by the support of \(\phi\).
+
+For \phantomsection\label{nt:K}\(b>0\) let
+\(K_b(u)=(1+(u/(2b))^2)^{-1}\). We compare the kernels
+\(K_{r_0}\) and \(K_{D_0}\).
+\phantomsection\label{nt:lambda}
+With \(\lambda=c'_R\epsilon\) and \(c'_R>0\) sufficiently small,
+\begin{equation}\label{eq:domination}
+ |K_{r_0}(u)+\lambda B(u)|\le K_{D_0}(u).
+\end{equation}
+To see this, \(D_0\ge7/8\) and \(r_0\le1/2\).
+The difference \(K_{7/8}-K_{1/2}\) equals
+\[
+ \frac{(1-16/49)u^2}
+ {(1+16u^2/49)(1+u^2)} .
+\]
+For \(|u|\le1\) this gives
+\(K_{D_0}^2-K_{r_0}^2\ge cu^2\).
+The two extra terms on squaring the left side of
+\eqref{eq:domination} are bounded above by
+\(2\lambda C_Ru^2+\lambda^2 C_R^2u^2\), by
+\eqref{eq:Bbounds}. For \(|u|\ge1\) the difference of the two
+kernels is at least \(c/(1+u^2)\), so the last bound in
+\eqref{eq:Bbounds} applies.
+
+Enlarge the right side of \eqref{eq:domination} to
+\phantomsection\label{nt:Dprime}\(K_{D'}\), where
+\(D'=1+\delta-d\). The corresponding Poisson smoothing
+uses \(P_{D's}\).
+Periodize the kernels at argument \(y/s\), summing over all
+integer translates of \(y\). The resulting Fourier coefficients
+for \(B\) are \(sH_0(sn)\). For \(K_b\) they are
+\(2\pi bs e^{-4\pi bs|n|}\), since the inverse transform of
+\(2\pi b e^{-4\pi b|\xi|}\) is \(K_b\), by integrating the two
+exponentials on the half-lines. The decay above makes the
+periodizations absolutely convergent.
+
+Pair the periodized left kernel with \(g\) and \(\overline g\).
+The contribution from \(K_{r_0}\) is \((1-\delta)a_t^2\),
+since \(r_0s+\delta t=t\). The other contribution is at least
+\(\lambda\epsilon a_s^2/2\) by \eqref{eq:compensated}.
+Taking absolute values in the double integral and using
+\eqref{eq:domination} gives
+\begin{equation}\label{eq:quadratic}
+ (1-\delta)a_t^2+\lambda\epsilon a_s^2/2
+       \le 2\pi D's\|P_{D's}*|g|\|_2^2 .
+\end{equation}
+
+Write \phantomsection\label{nt:firstnorm}\(L(v)=\|\sigma_v\|_1\).
+The Poisson kernel for the
+remaining smoothing length is
+\phantomsection\label{nt:Prem}\(P_{s-\delta t}\).
+The nonnegative function \(P_{s-\delta t}*|g|-|\sigma_s|\)
+has integral \phantomsection\label{nt:loss}
+\(\Delta=L(\delta t)-L(s)\). This follows from the semigroup
+identity and positivity of the Poisson kernels. Convolve once
+more with \phantomsection\label{nt:Pdelta}\(P_{\delta s}\).
+Since \(D's=s-\delta t+\delta s\), this gives
+\[
+ \|P_{D's}*|g|\|_2
+ \le \|\sigma_s\|_2+\|P_{\delta s}\|_2\Delta .
+\]
+The geometric series for the squared Fourier coefficients gives
+\(\|P_v\|_2\le Cv^{-1/2}\) for \(0<v\le1\). At \(v=\delta s\)
+the factor \(\sqrt{s}\) leaves
+\phantomsection\label{nt:lossfactor}\(\delta^{-1/2}\).
+Thus
+\begin{equation}\label{eq:loss}
+ \sqrt{(1-\delta)a_t^2+\lambda\epsilon a_s^2/2}
+ \le \sqrt{1+\delta}\,a_s+C\delta^{-1/2}\Delta .
+\end{equation}
+
+Choose \(\delta=c''_R\epsilon^2\), with
+\phantomsection\label{nt:epssquare}\(\epsilon^2\) the squared
+discrepancy tolerance and \(c''_R\) small enough that
+\(\delta\le\lambda\epsilon/16\) and the condition following
+\eqref{eq:compensated} holds. The coefficient
+\[
+ \frac{1+\delta-\lambda\epsilon/2}{1-\delta}
+\]
+lies between \(1/2\) and \(1-c_R\epsilon^2\).
+On squaring \eqref{eq:loss}, the other terms after division by
+\(1-\delta\) are bounded by
+\(4a_s b+2b^2\), where \phantomsection\label{nt:algebra}
+\(b=C\delta^{-1/2}\Delta\) and
+\phantomsection\label{nt:bsquare}\(b^2=C^2\delta^{-1}\Delta^2\).
+For any coefficient \phantomsection\label{nt:qbound}\(q\ge1/2\),
+\(qa_s^2+4a_sb+2b^2\le(\sqrt q\,a_s+4b)^2\).
+We obtain
+\begin{equation}\label{eq:contract}
+ a_t\le(1-c_R\epsilon^2)a_s+
+ C_R\epsilon^{-1}\big[L(\delta t)-L(s)\big].
+\end{equation}
+Only \(s\) must be exceptional here.
+
+List any finite collection of exceptional lengths in decreasing
+order. Apply \eqref{eq:contract} to successive entries. The first
+energy is at most \(C\|\sigma\|\) by the second norm bound for
+\(P_s\). On the logarithmic scale the intervals
+\([\delta t,s]\) are consecutive intervals with an extension
+of length \(\log_2(1/\delta)\) at one end. The unextended
+intervals have disjoint interiors and their endpoints are
+separated by at least one. The overlap is therefore at most
+\(2+\lceil\log_2(1/\delta)\rceil\).
+Since \(L\) is decreasing and bounded above by \(\|\sigma\|\),
+the sum of the losses is at most
+\(C\log(2/\delta)\|\sigma\|\). Summing
+\eqref{eq:contract} and absorbing the contraction proves
+\eqref{eq:scalar} on the finite collection. Take the supremum
+over such collections.
+\end{proof}
+
+\section{A translated Fej\'er kernel}\label{sec:fejer}
+
+\begin{proof}[Proof of \eqref{eq:marked}]
+Begin with a trigonometric polynomial
+\phantomsection\label{nt:F}\(F(x,t)\) of Fourier
+coefficients \(b_{h,l}\) satisfying the band population bound.
+Take \phantomsection\label{nt:beta}\(\beta=c_R\epsilon>0\).
+The upper weight distortion factor is
+\phantomsection\label{nt:expplus}\(e^{4\pi\beta}\).
+Choose \(c_R\) sufficiently small that \(2\beta<1\) and
+\begin{equation}\label{eq:beta}
+ 4\beta+(2R+4\beta)(e^{4\pi\beta}-1)\le\epsilon/4,
+ \qquad e^{4\pi\beta}\le3/2 .
+\end{equation}
+A fixed \(c_R>0\) works for the whole range of \(\epsilon\)
+by the mean value theorem.
+\phantomsection\label{nt:M}
+Put \(M=1+\lfloor\beta H\rfloor\).
+The \phantomsection\label{nt:Fejer}Fej\'er kernel of order
+\(M\) is
+\[
+ \mathcal{K}_M(t)=\frac1M\left|\sum_{j=0}^{M-1}e(jt)\right|^2
+             =\sum_q p_q e(qt).
+\]
+Here \phantomsection\label{nt:p}\(p_q=(1-|q|/M)_+\)
+for \(q\in\mathbb Z\), where \((\cdot)_+\) denotes the
+positive part, the maximum with zero.
+The squared coefficients are
+\phantomsection\label{nt:pqsquare}\(p_q^2=(1-|q|/M)_+^2\).
+Writing \phantomsection\label{nt:Msquare}\(M^2\) for the
+square of the kernel order, their sum
+\phantomsection\label{nt:Lkernel}\(L_M\) is
+\begin{equation}\label{eq:normalization}
+ L_M=\sum_q p_q^2
+   =1+\frac{2}{M^2}\sum_{j=1}^{M-1}j^2
+   =\frac{2M^2+1}{3M}.
+\end{equation}
+Thus \(2M/3\le L_M\le M\). The scale factor
+\phantomsection\label{nt:LMoverH}\(L_M/H\) has reciprocal
+\phantomsection\label{nt:HoverLM}\(H/L_M\le3/(2\beta)\),
+including \(M=1\).
+
+Let \phantomsection\label{nt:slicex}\(x\) and
+\phantomsection\label{nt:slicey}\(y\) be independent uniform
+circle variables. Define the translated slice by
+\phantomsection\label{nt:slice}\(F^{x,y}(t)=F(x,t)\mathcal{K}_M(t-y)\).
+\phantomsection\label{nt:average}
+Write \(\mathbb E\) for integration in \(x,y\).
+Nonnegativity and unit integral of the kernel give
+\(\mathbb E\|F^{x,y}\|_1=\|F\|_1\).
+At frequency \(n\) the contribution from ordinate \(l\) uses
+\phantomsection\label{nt:shiftcoef}\(p_{n-l}\), with squared
+weight \phantomsection\label{nt:shiftweight}\(p_{n-l}^2\).
+The slice coefficient
+\phantomsection\label{nt:slicefourier}\(\widehat F^{x,y}(n)\) is
+\[
+ \widehat F^{x,y}(n)
+ =\sum_{h,l} b_{h,l}p_{n-l}e(hx-(n-l)y).
+\]
+Two summands have the same character in \(x,y\) exactly when
+their pairs \((h,l)\) agree. Hence
+\begin{equation}\label{eq:orthogonal}
+ \mathbb E|\widehat F^{x,y}(n)|^2=\sum_l d_l^2p_{n-l}^2 .
+\end{equation}
+The contributing ordinates satisfy \(|n-l|\le M-1\le\beta H\).
+They fit in one half-open interval of length \(H\).
+Cauchy--Schwarz bounds the pointwise square by \(D\) times
+\eqref{eq:orthogonal}.
+
+Apply \eqref{eq:scalarenergy} to the measure of density
+\(F^{x,y}\). Denote \phantomsection\label{nt:sliceenergy}
+its energy by \(a_s(x,y)\), its squared energy by \(a_s(x,y)^2\)
+and its spectral measure by \(\nu_s^{x,y}\).
+Define \phantomsection\label{nt:bars}the root mean square
+\(\bar a_s\ge0\) by \(\bar a_s^2=\mathbb E a_s(x,y)^2\)
+and put \(\bar\nu_s=\mathbb E\nu_s^{x,y}\).
+In particular \(a_s(x,y)\le\sqrt D\,\bar a_s\).
+Define \phantomsection\label{nt:pi}
+\(\pi_s=L_M^{-1}\sum_q p_q^2\delta_{sq}\), writing
+\(\operatorname{supp}\pi_s\) for its closed support.
+At \(s=1/(HJ)\), equation \eqref{eq:orthogonal} gives
+\begin{equation}\label{eq:mean}
+ \bar\nu_s=\frac{L_M}{H}\mu_J*\pi_s,\qquad
+ \operatorname{supp}\pi_s\subset[-\beta/J,\beta/J].
+\end{equation}
+Indeed the coefficient of each translated point mass before
+normalization is \(s d_l^2p_q^2\). The probability measure
+\(\pi_s\) moves a point by at most \(\beta\).
+The lower weight distortion factor is
+\phantomsection\label{nt:expminus}\(e^{-4\pi\beta}\).
+Since \(e^{-4\pi\beta}w(\xi)\le w(\xi+z)\le
+e^{4\pi\beta}w(\xi)\) for \(|z|\le\beta\),
+\begin{equation}\label{eq:meanenergy}
+ e^{-4\pi\beta}\frac{L_M}{H}A_J^2
+ \le\bar a_s^2\le e^{4\pi\beta}\frac{L_M}{H}A_J^2 .
+\end{equation}
+
+For a marked \(J\), take a witness \(I\) of length
+\phantomsection\label{nt:Iprime}\(a=|I|\). In the excess case
+enlarge it by \(2\beta\) at each endpoint to obtain \(I'\).
+All mass originally in \(I\) stays in \(I'\).
+In the deficit case trim by \(2\beta\) at each endpoint.
+Here \(a\ge\epsilon>4\beta\), and all mass entering \(I'\)
+comes from \(I\). The strict margin permits any convention at
+the endpoints of \(I\). In both cases
+\(I'\subset[-R-1,R+1]\).
+
+For the excess, the discrepancy divided by
+\((L_M/H)A_J^2\) is at least
+\[
+ \epsilon-4\beta-(a+4\beta)(e^{4\pi\beta}-1).
+\]
+For the deficit, the negative of that discrepancy divided by
+the same quantity is at least
+\[
+ \epsilon-4\beta-a(1-e^{-4\pi\beta}).
+\]
+Both lower bounds are at least \(3\epsilon/4\) by
+\eqref{eq:beta}. Equation \eqref{eq:meanenergy} therefore gives
+\begin{equation}\label{eq:transported}
+ \big|\bar\nu_s(I')-|I'|\bar a_s^2\big|
+                 \ge(\epsilon/2)\bar a_s^2 .
+\end{equation}
+
+Let \phantomsection\label{nt:X}\(X_s\) consist of the pairs
+\(x,y\) with \(a_s(x,y)>0\)
+and absolute discrepancy on \(I'\) at least
+\((\epsilon/4)a_s(x,y)^2\).
+Off \(X_s\) the integral of the absolute discrepancy is at most
+\((\epsilon/4)\bar a_s^2\). On every slice it is pointwise at
+most \(C_Ra_s(x,y)^2\), since \(w\) has a positive minimum on
+\([-R-1,R+1]\). Thus \eqref{eq:transported} yields
+\[
+ \frac{\epsilon}{4}\bar a_s^2
+ \le C_R\sqrt D\,\bar a_s\int_{X_s}a_s(x,y)\,dx\,dy .
+\]
+The left energy is positive by \eqref{eq:meanenergy}.
+Divide and sum over the marked \(J\). The lengths \(1/(HJ)\)
+form a subsequence of the dyadic lengths in
+Lemma~\ref{lem:scalar}. Applying that lemma with radius \(R+1\)
+and tolerance \(\epsilon/4\) on each slice, and using Tonelli's
+theorem, gives
+\[
+ \sum_{J\ \text{marked}}\bar a_{1/(HJ)}
+ \le C_R\sqrt D\,\epsilon^{-4}\log(2/\epsilon)\|F\|_1 .
+\]
+By \eqref{eq:meanenergy} and \eqref{eq:normalization},
+\(A_J\le C_R\epsilon^{-1/2}\bar a_s\).
+\phantomsection\label{nt:epsfour}
+The power of the tolerance in the slice estimate is \(\epsilon^{-4}\).
+\phantomsection\label{nt:epshalf}
+The factor in the comparison of \(A_J\) with \(\bar a_s\)
+is \(\epsilon^{-1/2}\).
+\phantomsection\label{nt:epspower}
+Their product is the factor \(\epsilon^{-9/2}\)
+in \eqref{eq:marked}.
+This proves the polynomial estimate.
+
+For a velocity of bounded variation let
+\phantomsection\label{nt:Psi}\(\Psi_H\) be the horizontal
+Fourier multiplier with symbol \(\psi(h/H)\).
+Its kernel is the periodization of \(H\check\psi(Hx)\), where
+\phantomsection\label{nt:inverse}\(\check\psi\) denotes the
+inverse Fourier transform of \(\psi\).
+Its first norm is bounded by \(\|\check\psi\|_1\),
+uniformly in \(H\). The measure
+\(\Psi_H\partial_tu_1\) consequently has variation at most
+\(C_\psi V\). Convolve this measure in both variables with
+Fej\'er kernels of increasing order. The resulting polynomials
+have first norm at most \(C_\psi V\), their support can only
+decrease, and their coefficients converge individually.
+
+At a fixed \(J\) the energy converges by exponential domination,
+since the coefficients are uniformly bounded and the horizontal
+band is finite. The mass on a fixed bounded interval converges
+by a finite sum, with the original endpoint convention.
+Each finite collection of marks persists at tolerance
+\(\epsilon/2\) for sufficiently large orders. Apply the
+polynomial estimate at this tolerance, pass to the limit on the
+finite collection and then take the supremum. This proves
+\eqref{eq:marked}.
+\end{proof}
+
+\section{From recurrent marks to spatial bounds}\label{sec:spatial}
+
+Write \phantomsection\label{nt:W}\(W\) for the weighted
+absolute octave sum
+\[
+ W=\sup_H H\sum_{H\le h<2H,l}|\widehat u(h,l)|,
+\]
+where the supremum is over positive dyadic integers and the
+coefficient norm is Euclidean.
+
+\begin{proposition}\label{prop:octave}
+Under the recurrence condition, \(W\le CV\).
+\end{proposition}
+
+\begin{proof}
+For \phantomsection\label{nt:later}\(J'\ge J\), with \(J'\)
+dyadic, write \phantomsection\label{nt:AJlater}\(A_{J'}\)
+for the energy at \(J'\). Monotonicity of the exponential in
+\eqref{eq:band} gives \(A_J\le\sqrt{J'/J}\,A_{J'}\).
+Assign each index to the next mark, including itself if marked.
+A nonzero band then satisfies
+\[
+ \sum_J A_J\le k2^{(k-1)/2}\sum_{J\ \text{marked}}A_J .
+\]
+The same bound is immediate for the zero band.
+
+In \(HJ\le|l|<2HJ\) there are at most \(2DJ\) occupied pairs.
+For the negative shell the opposite half-open convention follows
+by a small translation, since the ordinates are integers.
+The exponential weight on the shell is at least \(e^{-8\pi}\).
+Cauchy--Schwarz gives
+\[
+ \sum_{\substack{HJ\le |l|<2HJ\\h}}
+          \frac H{|l|}|b_{h,l}|
+ \le\frac{\sqrt{2DJ}}{J}
+        \left(\sum_{\substack{HJ\le|l|<2HJ\\h}}
+                        |b_{h,l}|^2\right)^{1/2}
+ \le C\sqrt D A_J .
+\]
+For the remaining range \(H/2<|l|<H\), use the energy
+\phantomsection\label{nt:Aone}\(A_1\) at \(J=1\).
+The same calculation with at most \(2D\) pairs gives a bound
+of \(C\sqrt D A_1\). The cone excludes smaller ordinates.
+Divergence freedom gives
+\(\widehat u_2(h,l)=-(h/l)\widehat u_1(h,l)\) on these bands.
+On the plateau of \(\psi\) we therefore bound the absolute
+velocity sum times \(H\) by a constant times the displayed sums.
+The plateaus at \(H\) and \(2H\) together cover \([H,2H)\).
+The result follows from \eqref{eq:marked}.
+\end{proof}
+
+\begin{corollary}\label{cor:criteria}
+Fix a nonzero filtered band. Define
+\phantomsection\label{nt:PN}the masses \(P_J,N_J\)
+of its positive and negative shells by
+\[
+ P_J=\frac1J\sum_{HJ\le l<2HJ}d_l^2,\qquad
+ N_J=\frac1J\sum_{HJ\le-l<2HJ}d_l^2 .
+\]
+For a fixed \phantomsection\label{nt:gamma}\(\gamma>0\), an
+index with
+\(\max(P_J,N_J)\ge(1+\gamma)\min(P_J,N_J)\) is marked whenever
+\(0<\epsilon<\gamma/(2+\gamma)\) and \(\epsilon\le1/2\).
+In the same nonzero band, an open interval of length
+\(\epsilon HJ\) in \([-RHJ,RHJ]\) containing no ordinate with
+\(d_l>0\) also gives a mark. If in every nonzero filtered band
+at least one of these criteria holds in each block of \(k\)
+consecutive indices, with common parameters in all bands and
+at almost every time, then \eqref{eq:action} holds.
+\end{corollary}
+
+\begin{proof}
+Without a mark the two unit intervals \([1,2)\) and \((-2,-1]\)
+would give both masses strictly between
+\((1-\epsilon)A_J^2\) and \((1+\epsilon)A_J^2\).
+Their ratio in either order is then less than
+\((1+\epsilon)/(1-\epsilon)<1+\gamma\).
+If both masses vanish either interval gives a mark.
+The missing interval scales to an open interval of length
+\(\epsilon\) and zero mass, which gives equality at the
+discrepancy threshold. The recurrence implication follows from
+Theorem~\ref{thm:main}.
+\end{proof}
+
+We next prove the derivative bound used in the spatial comparison.
+For this bound the population hypothesis alone, together with the
+cone, suffices.
+
+For a function \(G\) and level \(a>0\) use the
+\phantomsection\label{nt:weak}weak \(L^1\) quasi-norm
+\(\|G\|_{1,\infty}=\sup_{a>0}a|\{|G|>a\}|\).
+
+\begin{lemma}\label{lem:derivative}
+Under the population and cone hypotheses,
+\[
+ \|\partial_1u\|_2\le C\sqrt D\,V .
+\]
+\end{lemma}
+
+\begin{proof}
+We give the multiplier argument first. A fixed smooth homogeneous
+symbol of degree zero on \(\mathbb R^2\setminus\{0\}\), given
+value zero at the origin, defines a periodic multiplier of weak
+type \((1,1)\). Here are the details needed for this fact.
+Choose a smooth radial partition into annuli by differences of
+successive dilates of a cutoff equal to one near zero.
+On the integer lattice only a bounded number of negative
+dyadic levels can contribute. At scale \(2^j\) the kernel is
+the periodization of \phantomsection\label{nt:annulus}
+\(2^{2j}K(2^j z)\), where \(z\) is the spatial displacement
+and \(K\) a fixed rapidly decreasing function, by Fourier inversion.
+The same formula for its gradient has factor \(2^{3j}\).
+Summing the bounds on the two sides of
+\(2^j|z|=1\) gives, off the origin, a kernel of size
+\(C|z|^{-2}\) and gradient at most \(C|z|^{-3}\), uniformly
+for finite partial sums. Here distance is torus distance.
+Parseval gives a uniform second norm bound.
+
+For completeness, decompose an integrable input at height \(a\)
+using maximal dyadic squares of average absolute value exceeding
+\(a\). If \(a\) is below its first norm, the weak bound is immediate.
+Otherwise the squares have total area at most the first norm
+divided by \(a\), and their averages are at most \(4a\) by
+maximality. Replace the input on each square by its mean.
+The resulting function has squared second norm at most \(4a\)
+times the original first norm. The second norm estimate and
+Chebyshev's inequality handle this part. Each remainder has
+integral zero on its square. Off a fixed enlargement of the
+square subtract the kernel at its center. The gradient bound
+makes the integral of the absolute difference at most
+\[
+ C\int_{\ell}^{1}\ell\,v^{-3}v\,dv\le C ,
+\]
+where \phantomsection\label{nt:side}\(\ell\) is the side length
+of the square, with the large squares absorbed into their
+enlargements. The sum of the first norms
+of the remainders is at most twice the original first norm.
+This proves the uniform weak bound. For smooth inputs the
+partial sums converge in the second norm, giving the assertion.
+
+Work now with a smooth spatial convolution of the velocity, on
+one component at a time.
+\phantomsection\label{nt:chi}
+Choose a smooth even cutoff \(\chi\), one on \([-1,1]\) and
+zero outside \((-2,2)\), and put
+\(\varphi(v)=\chi(v)-\chi(2v)\).
+\phantomsection\label{nt:slope}
+For dyadic \(L\ge1\), let \(G_L\) be the part of
+\(\partial_1u\) selected by \(h>0\) and \(\varphi(l/(Lh))\).
+These multipliers sum to one on the positive part of the cone,
+by telescoping.
+
+In frequency coordinates \phantomsection\label{nt:freqplane}
+\((\xi_1,\xi_2)\), with horizontal coordinate
+\phantomsection\label{nt:xifirst}\(\xi_1\) and vertical coordinate
+\phantomsection\label{nt:xisecond}\(\xi_2\), apply the preceding
+weak estimate to the fixed symbol
+\[
+ \mathbf1_{\{\xi_1>0\}}\frac{\xi_1}{\xi_2}
+                           \varphi(\xi_2/\xi_1),
+\]
+extended by zero on the axes. It is smooth away from the origin
+because the angular support stays away from both axes.
+Applied to \((\partial_2u)(Lx,t)\) it gives \(LG_L(Lx,t)\).
+The integer covering of the circle preserves Haar measure, so
+\begin{equation}\label{eq:weakpiece}
+ \|G_L\|_{1,\infty}\le CV/L .
+\end{equation}
+
+Write \phantomsection\label{nt:GLH}\(G_{L,H}\) for the sharp
+horizontal octave of \(G_L\) obtained by retaining
+\(H\le h<2H\), where \(H\) is a positive dyadic integer.
+Its support satisfies \(LH/2<|l|<4LH\), hence contains
+at most \(CDL\) pairs by the assumed
+interval count. Thus
+\(\|G_{L,H}\|_\infty\le C\sqrt{DL}\|G_{L,H}\|_2\).
+Writing \phantomsection\label{nt:loweroctave}\(G_{L,B}\)
+for the octave at a smaller dyadic size \(B<H\), in
+\[
+ G_L^2=\sum_HG_{L,H}
+       \left(G_{L,H}+2\sum_{B<H}G_{L,B}\right)
+\]
+the summand at \(H\) has horizontal support in \([H,4H)\).
+These intervals have bounded overlap. Parseval, followed by
+the preceding supremum bound, gives
+\[
+ \|G_L\|_4^4
+ \le C\sum_H\|G_{L,H}\|_\infty^2\|G_L\|_2^2
+ \le CDL\|G_L\|_2^4 .
+\]
+The argument first applies to finite polynomials and then to
+smooth functions by convergence of their Fourier series.
+
+Integrate \(2a|\{|G_L|>a\}|\) over \(a>0\), bounding the
+distribution by the smaller of
+\(\|G_L\|_{1,\infty}/a\) and \(\|G_L\|_4^4/a^4\).
+Splitting where these agree gives
+\[
+ \|G_L\|_2^6\le C\|G_L\|_{1,\infty}^2\|G_L\|_4^4 .
+\]
+Together with \eqref{eq:weakpiece} this proves
+\(\|G_L\|_2\le C\sqrt{D/L}\,V\), with the zero case immediate.
+Sum over dyadic \(L\), include the reflected frequencies and
+the two components. Smooth probability convolutions preserve
+the support upper bounds and contract variation. Weak
+compactness in the second norm and distributional convergence
+give the result for \(u\).
+\end{proof}
+
+\section{Comparison for bounded ball masses}\label{sec:comparison}
+
+Throughout this section fix a time satisfying the cone,
+population and recurrence hypotheses with the common parameters
+\(D,k,\psi,R,\epsilon\). Let \phantomsection\label{nt:v}
+\(v=(v_1,v_2)\) be any smooth spatial probability convolution
+of \(u\). The variation budget \(V\) is that of \(u\).
+\phantomsection\label{nt:osc}
+Write \(w_0\) for \(v\) minus its horizontal mean.
+By divergence freedom the horizontal mean of \(v_2\) is
+constant in the vertical coordinate. The coefficient sum of
+\(w_0\) is bounded by Proposition~\ref{prop:octave} with the
+original \(V\), since convolution multiplies the coefficients
+by numbers of modulus at most one. Also
+\(\|\partial_1w_0\|_2\le C\sqrt D V\) and
+\(\|\partial_2w_0\|_1\le2V\).
+
+\begin{lemma}\label{lem:increments}
+\phantomsection\label{nt:E}
+There is a nonnegative function \(E\), depending on \(v\),
+with \(\|E\|_1\le CV\) such that, for
+\(\rho=|y-x|\le2^{-10}\),
+\begin{equation}\label{eq:increments}
+ \begin{split}
+ |v_1(y_1,y_2)-v_1(x_1,y_2)|&\le\rho E(x),\\
+ |v_2(y)-v_2(x)|&\le\rho E(x).
+ \end{split}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We use \phantomsection\label{nt:maximal}centered interval
+maximal averages \(M_i\) in coordinate \(i=1,2\), denoted
+by \(M_1,M_2\), and centered rectangle maximal averages of
+fixed aspect ratio. Each has a weak \((1,1)\) constant independent of the
+aspect ratio. Indeed, in a finite family choose successively a
+largest remaining rectangle and discard the rectangles meeting
+it. Their union lies in the union of the triples of the selected
+rectangles. The selected rectangles are disjoint, and tripling
+multiplies area by at most nine. Apply this to a finite cover of
+a compact subset of a strict level set and then take the
+supremum over compact subsets. The same proof works for
+intervals and for periodic rectangles, with sides longer than
+a period interpreted by periodic averaging. Equivalently, one
+may apply the covering argument on large periodic copies and
+let their number tend to infinity for bounded radii, then
+increase the radii.
+
+The interval operators are bounded on the second norm. At height
+\(a\) discard the part of the input of modulus at most \(a/2\)
+and apply the weak bound to the remainder at height \(a/2\).
+Integration of the resulting distribution bound against \(2a\,da\)
+gives the assertion by Fubini.
+
+Choose \phantomsection\label{nt:spatialscale}dyadic \(s\)
+with \(s/2<\rho\le s\).
+\phantomsection\label{nt:cutoff}
+Let \(P_{1/s}^{\,x}\) denote horizontal projection with smooth
+symbol \(\chi(sh)\) from the proof of Lemma~\ref{lem:derivative}.
+The high part of \(w_0\) has supremum at most
+\(C\sum_{H\ge1/s}W/H\le CsW\), including the reflected
+octaves. For the low horizontal derivative at vertical
+coordinate \(x_2\), the supremum over horizontal displacements
+of size at most \(s\) is at most
+\(CM_1(|\partial_1w_0|)(x)\). Indeed the projected derivative
+is a convolution of \(\partial_1w_0\) with a rapidly decreasing
+kernel of width \(s\). Splitting its translates into intervals
+of length \(2^j s\) gives a summable series of maximal averages.
+
+It remains to allow the vertical displacement in this derivative.
+\phantomsection\label{nt:mindex}
+For \(m=1,1/2,1/4,\ldots\) use the horizontal band with symbol
+\(\varphi(h/B)\), \(B=m/s\). These bands sum to \(\chi(sh)\)
+on nonzero horizontal frequencies.
+Let \phantomsection\label{nt:Dm}\(D_m(x)\) be the supremum,
+over the dyadic \(s\le2^{-9}\) and horizontal and vertical
+displacements \(a,b\) with \(|a|,|b|\le s\), of the absolute difference
+of this band of \(\partial_1w_0\) at
+\((x_1+a,x_2+b)\) and \((x_1+a,x_2)\).
+Bands with \(B\le1/2\) vanish. Each other band meets a bounded
+number of octaves. Its coefficient sum after differentiation
+is at most \(CW\). Thus \(\|D_m\|_\infty\le CW\).
+
+Differentiation of the horizontal band kernel introduces the
+scale factor \phantomsection\label{nt:Bsquare}\(B^2=(m/s)^2\).
+By periodization and rapid decay the derivative is bounded by
+\(C_NB^2(1+B|z|)^{-N}\) on a fundamental interval, for any
+fixed \phantomsection\label{nt:decay}decay exponent \(N>2\).
+Integrate \(|\partial_2w_0|\) on the vertical segment of length
+at most \(s\). Split the horizontal integration into distances
+at most \(2^j/B\), \(j\ge0\), using successive annuli.
+Since \(s\le1/B\), the horizontal shift is absorbed by a fixed
+enlargement. The resulting bound for the difference is a sum
+of rectangle averages of \(|\partial_2w_0|\) centered at \(x\),
+with side lengths comparable to \(2^j/B\) and \(s\), multiplied
+by
+\[
+ C_NB^2\,2^{-Nj}(2^j/B)s
+       =C_Nm\,2^{-(N-1)j}.
+\]
+For each \(j,m\) the aspect ratio is fixed as \(s\) varies.
+Take the supremum in \(s\) and apply the weak estimate above.
+To sum the bounds, allocate a level \(a\) among the summands
+in proportion to \(2^{-(N-1)j/2}\) and use the union bound.
+This gives
+\[
+ \|D_m\|_{1,\infty}\le CmV .
+\]
+Integrating the minimum of \(1\) and \(CmV/a\) up to \(CW\),
+using \(W\le CV\), proves
+\(\|D_m\|_1\le Cm(1+|\log m|)V\).
+These estimates also hold when \(V=0\), by constancy.
+
+The sum over \(m\) converges. The fundamental theorem of
+calculus on the horizontal segment, together with the high
+part bound and \(s<2\rho\), proves the desired horizontal
+increment estimate for both components. The vertical increment
+of the second component at \(x_1\) is bounded by
+\(2\rho M_2(|\partial_2v_2|)(x)\).
+Here \(\partial_2v_2=-\partial_1v_1\), so its maximal function
+has first norm at most \(CV\) by Lemma~\ref{lem:derivative}
+and the second norm bound for \(M_2\).
+Adding the nonnegative bounds just obtained defines \(E\)
+and proves \eqref{eq:increments}.
+\end{proof}
+
+Let \phantomsection\label{nt:g}\(0\le g\le1\) be a color
+density of mass \(1/2\). Write
+\phantomsection\label{nt:mass}\(m_g(x,\rho)=\int_{B_\rho(x)}g(y)\,dy\).
+Fix a mass cap \phantomsection\label{nt:cap}\(0<b<1/2\).
+On pairs of points define the measure
+\phantomsection\label{nt:plan}\(\Pi\) by
+\begin{equation}\label{eq:plan}
+ d\Pi(x,y)=
+ \mathbf1_{\{0<|x-y|\le r,\ m_g(x,|x-y|)<b\}}
+                    \,dx\,\frac{g(y)}b\,dy .
+\end{equation}
+For each \(x\), the selected radii form an initial interval
+possibly cut off at \(r\). Continuity and monotonicity of ball
+mass show that the selected \(g\)-mass is at most \(b\).
+Thus the first marginal of \(\Pi\) is bounded by \(dx\).
+
+\begin{lemma}\label{lem:vertical}
+For \(r\le2^{-10}\) the measure \eqref{eq:plan} satisfies
+\begin{equation}\label{eq:vertical}
+ \iint\frac{|y_1-x_1|}{|y-x|^2}
+ \left|\int_{x_2}^{y_2}\partial_2v_1(x_1,z_2)\,dz_2\right|
+                      d\Pi(x,y)
+ \le C\|\partial_2v_1\|_1 .
+\end{equation}
+The constant is absolute and independent of \(b\) and \(g\).
+\end{lemma}
+
+\begin{proof}
+We use the shortest torus representatives for the segments.
+Move the absolute value inside the vertical integral and fix
+a point \phantomsection\label{nt:crosspoint}\(z=(x_1,z_2)\)
+crossed by the segment.
+Let \phantomsection\label{nt:Rz}\(R_z\) be the least radius
+for which the ball \phantomsection\label{nt:BRz}\(B_{R_z}(z)\)
+has \(g\)-mass \(b\). This radius is positive and exists by
+continuity of ball masses and the total mass assumption.
+In particular \(m_g(z,R_z)=b\).
+
+For one orientation of crossing put
+\phantomsection\label{nt:crossing}\(t=|x_2-z_2|\),
+\(a=|y_1-x_1|\) and \(q=|y_2-z_2|\).
+The squared horizontal separation is
+\phantomsection\label{nt:asquare}\(a^2=|y_1-x_1|^2\), and the
+squared distance is \phantomsection\label{nt:rhosquare}
+\(\rho^2=|y-x|^2=a^2+(t+q)^2\).
+A selected pair has \(\rho\le t+R_z\), since a larger ball
+about \(x\) would contain \(B_{R_z}(z)\).
+
+For \(t\ge R_z\) it follows that
+\(a^2\le2tR_z+R_z^2\le3tR_z\). Consequently
+\(a/\rho^2\le\sqrt{3R_z}\,t^{-3/2}\).
+At each \(x\) the integral of the selected \(g(y)/b\) is at
+most one. The integral in \(t\) of this bound from \(R_z\)
+to infinity is \(2\sqrt3\).
+
+For \(0\le t<R_z\), consider first \(y\in B_{R_z}(z)\).
+At fixed \(y\) the integral in \(t\) is at most
+\[
+ \int_0^{R_z}\frac{a}{a^2+(t+q)^2}\,dt\le\pi/2,
+\]
+with zero contribution for \(a=0\) away from the diagonal.
+The \(g(y)/b\) mass of that ball is one.
+For the remaining \(y\), crossing gives
+\(\rho\ge|y-z|\ge R_z\). The kernel is then at most \(1/R_z\).
+The first marginal bound and integration over \(0<t<R_z\)
+cost at most one.
+
+The opposite orientation gives the same bounds. These estimates
+bound the entire coefficient of \(|\partial_2v_1(z)|\) after
+Tonelli's theorem, uniformly in \(z\). Integration proves
+\eqref{eq:vertical}.
+\end{proof}
+
+\begin{proposition}\label{prop:contact}
+Under the hypotheses of Theorem~\ref{thm:main} with recurrence,
+\begin{equation}\label{eq:contact}
+ \iint\frac{|(y-x)\cdot(v(y)-v(x))|}{|y-x|^2}\,d\Pi(x,y)
+ \le CV .
+\end{equation}
+For \(0<r\le2^{-10}\) the constant depends only on
+\(D,k,\psi,R,\epsilon\). It is uniform over all \(0\le g\le1\)
+of mass \(1/2\), all \(0<b<1/2\) and all smooth spatial
+probability convolutions of the velocity.
+\end{proposition}
+
+\begin{proof}
+Join \(x\) to \(y\) first vertically at \(x_1\), then
+horizontally at \(y_2\). Lemma~\ref{lem:increments} bounds
+the horizontal increment of \(v_1\) and the whole increment
+of \(v_2\), after multiplication by the corresponding coordinate
+of \(y-x\) and division by \(|y-x|^2\), by \(2E(x)\).
+The first marginal bound controls their integral.
+The remaining term is precisely the left side of
+\eqref{eq:vertical}. Since \(\|\partial_2v_1\|_1\le V\),
+the result follows. This last term includes the full horizontal
+shear.
+\end{proof}
+
+\section{Evolution and the two colors}\label{sec:evolution}
+
+For the cap and radii above define the functional
+\phantomsection\label{nt:Q}\(\mathcal{Q}_b(g)\) by
+\begin{equation}\label{eq:Q}
+ \mathcal{Q}_b(g)=
+ \int_{2\varepsilon}^{r}\int_{\mathbb T^2}
+        \min\left(1,\frac{m_g(x,\rho)}b\right)
+                  dx\,\frac{d\rho}{\rho}.
+\end{equation}
+
+\begin{proof}[Proof of \eqref{eq:action}]
+At almost every time take \(v\) as in
+Section~\ref{sec:comparison}, with the common parameters
+\(D,k,\psi,R,\epsilon\) and the integrable variation budget
+\(V=|Du_\tau|_F(\mathbb T^2)\) of the original velocity.
+Let \(g\) be spatially smooth, with \(0\le g\le1\) and mass
+\(1/2\) at every time. Suppose that \(\operatorname{div}v=0\)
+and that a spatially smooth flux error
+\phantomsection\label{nt:flux}\(e_0\) satisfies
+\[
+ \partial_\tau g+\operatorname{div}(vg+e_0)=0 .
+\]
+Assume that \(v,vg,e_0\) and their first spatial derivatives
+have spatial supremum norms integrable in time.
+The center of a ball moves with velocity \(v(x)\).
+Writing \phantomsection\label{nt:gradient}\(\nabla_x\) for
+the gradient in the center and \(\partial B_\rho(x)\) for
+the boundary circle, the divergence theorem gives
+\[
+ (\partial_\tau+v(x)\cdot\nabla_x)m_g(x,\rho)
+ =-\int_{\partial B_\rho(x)}
+    \big[(v(y)-v(x))g(y)+e_0(y)\big]\cdot n\,dS_y ,
+\]
+where \phantomsection\label{nt:normal}\(n=(y-x)/\rho\)
+is the outward unit normal and \(dS_y\) is arclength.
+
+Apply the Lipschitz chain rule to the minimum in \eqref{eq:Q}.
+Its derivative with respect to the mass is \(1/b\) below \(b\)
+and zero above \(b\). On the level set \(m_g=b\) the derivatives
+of \(m_g\) vanish almost everywhere, so zero can be used there.
+The center-advection term has zero integral in \(x\).
+Polar integration in \(\rho\) bounds the velocity term by
+\eqref{eq:contact}, since the restriction
+\(2\varepsilon\le|y-x|\le r\) only decreases the nonnegative
+integral. The flux error at radius \(\rho\), after integration
+in the centers, costs at most
+\(2\pi\rho\|e_0\|_1/b\) before integration against \(d\rho/\rho\).
+It follows, in particular, that
+\begin{equation}\label{eq:evolution}
+ \left|\frac d{d\tau}\mathcal{Q}_b(g)\right|
+ \le CV+\frac Cb\log\frac r{2\varepsilon}\|e_0\|_1 .
+\end{equation}
+Indeed, the equation and time integrability of the spatial
+derivatives of the flux give absolutely continuous time
+representatives of the ball integrals, as required for the
+chain rule.
+
+For \eqref{eq:transport}, let the subscript
+\phantomsection\label{nt:mollifier}\(\alpha\) denote spatial
+convolution with a smooth probability approximate identity of
+width \(\alpha\). Write \(u_\alpha,f_\alpha,(uf)_\alpha\)
+for the corresponding convolutions. Take
+\[
+ v=u_\alpha,\qquad g=f_\alpha,\qquad
+ e_0=(uf)_\alpha-u_\alpha f_\alpha .
+\]
+The population bound, the octave estimate and the derivative
+bound hold for \(v\) with the original variation budget.
+They follow by convolution from the original field.
+No recurrence assertion about \(u_\alpha\) is needed.
+
+The error tends to zero in spacetime first norm. Indeed
+\((uf)_\alpha\to uf\) and \(u_\alpha\to u\) in that norm,
+while
+\[
+ \|u_\alpha f_\alpha-uf\|_1
+ \le\|u_\alpha-u\|_1+\int |u||f_\alpha-f|.
+\]
+The last integral tends to zero by spatial differentiation
+almost everywhere and dominated convergence. The mollified
+equation supplies absolutely continuous time representatives
+after spatial smoothing. Weak continuity in \eqref{eq:transport}
+identifies their endpoint values with the spatial convolutions
+of the given endpoints.
+
+For fixed \(b,\varepsilon,r\), integrate \eqref{eq:evolution}
+and let \(\alpha\downarrow0\). First norm convergence at each
+endpoint suffices, since the cap is \(1/b\)-Lipschitz and
+integration over the centers bounds the difference of the
+ball masses by the first norm difference of the densities.
+We obtain
+\[
+ |\mathcal{Q}_b(f(1))-\mathcal{Q}_b(f(0))|
+       \le C\int_0^1|Du_\tau|_F(\mathbb T^2)\,d\tau .
+\]
+The same inequality holds for \(1-f\), whose mollified flux
+error is \(-e_0\).
+
+Initially both colors can contribute at a center only within
+distance \(\rho\) of one of the two stripe boundaries.
+These neighborhoods have total area \(4\rho\) for the radii
+in question. Thus
+\[
+ \mathcal{Q}_b(f(0))+\mathcal{Q}_b(1-f(0))
+ \le \log\frac r{2\varepsilon}+4r .
+\]
+At the terminal time let \(b\downarrow0\). By monotone
+convergence each capped mass tends to the indicator of positive
+mass. At every center there is at least one color in the ball,
+and on the set of area \(\eta\) both are present at every
+radius \(\rho\ge2\varepsilon\). The limiting terminal sum is
+therefore at least
+\((1+\eta)\log(r/(2\varepsilon))\).
+Subtracting the initial bound yields
+\[
+ \eta\log\frac r{2\varepsilon}
+ \le4r+C\int_0^1|Du_\tau|_F(\mathbb T^2)\,d\tau .
+\]
+Finally
+\[
+ 1+\left\lfloor\log_2\frac r{4\varepsilon}\right\rfloor
+ \le\frac{\log(r/(2\varepsilon))}{\log2}.
+\]
+This proves \eqref{eq:action} and completes the proof of
+Theorem~\ref{thm:main}.
+\end{proof}
+
+\section{An explicit family}\label{sec:example}
+
+Write \phantomsection\label{nt:KN}\(\mathcal K_N\) for the Fej\'er kernel
+of order \(N\), as in Section~\ref{sec:fejer}, and
+\phantomsection\label{nt:Gamma}put
+\[
+ \Gamma(t)=\sum_{k=1}^{\infty}k^{-2}e(2^kt)\,\mathcal K_{2^k}(t).
+\]
+The series converges in \(L^1(\mathbb T)\), since each
+\(\mathcal K_N\) has integral one. Let
+\phantomsection\label{nt:omega}\(\omega\) be the Riesz product, the
+weak limit of the probability densities
+\(\prod_{j<n}(1+\cos(2\pi4^jt))\), and let
+\phantomsection\label{nt:Lambdaset}\(\Lambda\) be the set of finite
+sums \phantomsection\label{nt:digits}\(\sum_j\epsilon_j4^j\) with \(\epsilon_j\in\{-1,0,1\}\). Such a
+representation is unique, so expanding the product shows that
+\phantomsection\label{nt:omegahat}\(\widehat\omega(\lambda)\) equals \(2^{-n}\) when
+\(\lambda\in\Lambda\) has \(n\) nonzero digits and that
+\(\widehat\omega\) vanishes outside \(\Lambda\). Set
+\phantomsection\label{nt:Theta}\(\Theta=\Gamma+\omega-1\), a finite
+complex measure of mean zero. For an integer
+\(\phantomsection\label{nt:q}q\ge1\),
+\begin{equation}\label{eq:theta}
+ \widehat\Theta(q)>0,\qquad
+ \widehat\Theta(-q)=\widehat\omega(q).
+\end{equation}
+Indeed, the coefficient of \(\Gamma\) at \(n\) is
+\(\sum_kk^{-2}(1-|n-2^k|/2^k)_+\). It vanishes for \(n\le0\), and
+for \(q\ge1\) the term with \(2^{k-1}\le q<2^k\) is positive. Let
+\phantomsection\label{nt:Phi}\(\Phi\) be the function of mean zero
+with \(\Phi''=\Theta\). Then \(\Phi\) is continuous and \(\Phi'\)
+has bounded variation.
+
+\begin{proposition}\label{prop:example}
+Let \phantomsection\label{nt:kappa}\(\kappa_m\), \(m\ge1\), be real
+measurable functions on \([0,1]\) with
+\(\sum_m|\kappa_m|\in L^1([0,1])\), and put
+\(u=(-\partial_2\Xi,\partial_1\Xi)\), where
+\phantomsection\label{nt:Xi}
+\[
+ \Xi(\tau,x,t)=\sum_{m\ge1}\kappa_m(\tau)
+ \sum_{h\in\{4^m,4^m+1\}}h^{-2}\,
+ \mathrm{Re}\bigl(\Phi(ht)e(hx)\bigr).
+\]
+\begin{enumerate}
+\item The velocity \(u\) is real, divergence free and in
+\(L^1([0,1];BV(\mathbb T^2;\mathbb R^2))\).
+\item At almost every time the cone condition holds, the population
+bound holds with \(D=2\), and in every nonzero filtered band every
+\(J\) is marked with \(R=2\) and \(\epsilon=1/6\). Thus the
+recurrence condition holds with \(k=1\), for every cutoff
+\(\psi\).
+\item At almost every time at which some \(\kappa_m\) is not zero,
+\(\partial_2u_1\) is not absolutely continuous, \(u_\tau\) is not a
+shear, and the frequencies of \(u_\tau\) satisfy the spectral
+condition of \cite[Theorem~1.1]{Sh} with no finite bound.
+\end{enumerate}
+\end{proposition}
+
+The imaginary part of \(\Gamma\) does not vanish, and the real part
+in the definition of \(\Xi\) makes \(u\) real.
+
+\begin{proof}
+\emph{The variation.} For one column put
+\(g(x,t)=h^{-2}\mathrm{Re}(\Phi(ht)e(hx))\). Its first derivatives
+are bounded by \(C/h\). Further
+\[
+ \partial_1^2g=-4\pi^2\mathrm{Re}\bigl(\Phi(ht)e(hx)\bigr),\qquad
+ \partial_1\partial_2g
+  =\mathrm{Re}\bigl(2\pi i\,\Phi'(ht)e(hx)\bigr)
+\]
+are bounded, and \(\partial_2^2g=\mathrm{Re}(\Theta(ht)e(hx))\),
+where \(\Theta(ht)\) denotes the measure with coefficient
+\(\widehat\Theta(n)\) at the frequency \(hn\). Its total variation is
+that of \(\Theta\). Hence \(u\) is bounded and
+\(|Du_\tau|_F(\mathbb T^2)\le C\sum_m|\kappa_m(\tau)|\), which proves
+the first assertion. All entries of \(Du\) other than
+\(\partial_2u_1\) are bounded.
+
+\emph{The frequencies.} Fix a time at which
+\(\sum_m|\kappa_m|\) is finite. The columns \(4^m\) and \(4^m+1\),
+\(m\ge1\), are distinct. A frequency with \(h>0\) is occupied only if
+\(h\) is such a column, \(l=hn\) with \(n\ne0\),
+\(\widehat\Theta(n)\ne0\) and \(\kappa_m\ne0\), and then
+\[
+ \widehat u_1(h,hn)=\frac{i\kappa_m\widehat\Theta(n)}{4\pi nh}.
+\]
+Hence \(|l|\ge h\). For \(H=4^m\) the band \(H/2<h<2H\) holds the two
+columns \(4^m\) and \(4^m+1\), for \(H=2\cdot4^m\) it holds the one
+column \(4^m+1\), and the other bands are empty. A column \(h\ge H\)
+has at most one frequency in a half-open vertical interval of length
+\(H\). The column \(h=4^m+1=H/2+1\) has at most two. So \(D=2\).
+
+\emph{The marks.} In a band,
+\(b_{h,hn}=-\psi(h/H)\kappa_m\widehat\Theta(n)/2\). The coefficients
+are bounded, so \(A_J\) is finite, and \(A_J>0\) when the filtered
+band is not zero. A nonzero element of \(\Lambda\) with leading term
+\(4^j\) lies between \((2\cdot4^j+1)/3\) and \((4^{j+1}-1)/3\).
+Therefore \(\Lambda\) does not meet the open interval from
+\((4^n-1)/3\) to \((2\cdot4^n+1)/3\), for any \(n\ge0\), and by
+\eqref{eq:theta} the coefficient \(\widehat\Theta(-q)\) vanishes for
+\(q\) in it. Let \(J=2^j\) and choose \(n\) with
+\(4^n\in\{J,2J\}\). In the case \(H=4^m\) let
+\phantomsection\label{nt:Iint}
+\[
+ I=-\Bigl(\frac{(H+1)(4^n-1)}{3HJ},\,
+           \frac{H(2\cdot4^n+1)}{3HJ}\Bigr).
+\]
+If \(h\in\{H,H+1\}\) and \(-hq/(HJ)\in I\), then \(q\) lies in the
+interval just excluded. Hence \(\mu_J(I)=0\). Since \(H\ge4\), we
+have \(|I|\ge4^n/(4J)\ge1/4\), and the endpoints of \(I\) lie in
+\([-5/3,0]\). In the case \(H=2\cdot4^m\) let \(h=4^m+1\) and let
+\(I\) be minus the interval from \(h(4^n-1)/(3HJ)\) to
+\(h(2\cdot4^n+1)/(3HJ)\). Again \(\mu_J(I)=0\). Since
+\(1/2<h/H\le5/8\), we have \(|I|\ge1/6\) and \(I\subset[-2,0]\). In
+both cases
+\[
+ \bigl|\mu_J(I)-|I|A_J^2\bigr|=|I|A_J^2\ge A_J^2/6,
+\]
+which proves the second assertion. Figure~\ref{fig:spectrum} shows
+the case \(H=J=16\).
+
+\emph{The derivative.} Now let \(\kappa_m\ne0\) and put \(H=4^m\).
+The coefficient of \(e(Hx)\) in the horizontal Fourier series of
+\(\partial_2u_1=-\partial_2^2\Xi\) is \(-\kappa_m\Theta(Ht)/2\). Its
+coefficient at the frequency \(-H4^j\) is
+\(-\kappa_m\widehat\omega(4^j)/2=-\kappa_m/4\) for every \(j\). It
+does not tend to zero, so this coefficient is not an integrable
+function of \(t\), and \(\partial_2u_1\) is not in
+\(L^1(\mathbb T^2)\). The frequencies \((H,H)\) and \((H,2H)\) are
+both occupied and are not parallel, so the values of \(u_\tau\) do
+not all lie on one line. Hence \(u_\tau\) is not a shear.
+
+\emph{The line condition.} We use the notation of
+\cite[Section~2]{Sh}. Let \(H\) be as above and, for an integer
+\(N\ge1\), let \phantomsection\label{nt:Sset}
+\[
+ S=\{(h,hq):h\in\{H,H+1\},\ 1\le q\le N\}.
+\]
+These frequencies are occupied. Suppose that the condition of
+\cite{Sh} holds for \(H\) and \(S\) with bound
+\phantomsection\label{nt:Abound}\(A\), by means of lines
+\(\Lambda_i\). We use only that \(B\le A\) and that
+\(\sum_L\sqrt{N_L}X_L/L\le A\). The directions of the lines are
+pairwise nonparallel, so at most one line is vertical. Choose
+\phantomsection\label{nt:hstar}\(h_*\in\{H,H+1\}\) so that the column
+\(h=h_*\) does not contain it. Each other line meets this column at
+most once. Let \(L\) be dyadic with \(64A+20\le L\le N/2\). The
+points \((h_*,h_*q)\) of the column with \(LH\le h_*q<2LH\) belong to
+\(S\), and there are at least \(4L/5-1\) of them.
+\phantomsection\label{nt:lineq}A line through one
+of them has \(m_i<2L\). Let
+\phantomsection\label{nt:Nzero}\(N_0\) be the number of lines with
+\(m_i<2L\). \phantomsection\label{nt:Tn}For such a line \(T_i\ge8M_i\ge m_i\), so \(n_i\) is at
+least the number of lines \(k\) with \(m_k\le m_i\). Summing over
+these lines in the order of \(m_i\) gives
+\(\sum n_i\ge N_0^2/2\), and therefore
+\(A\ge B\ge N_0^2/(4L)\). Thus \(N_0\le2\sqrt{AL}\le L/4\). The lines
+remove at most \(N_0\) of the points, so the remainder keeps at least
+\(4L/5-1-L/4\ge L/2\) of them. Let
+\phantomsection\label{nt:npoints}\(n\) be their number. Their indices
+\(q\) lie in an interval of length at most \(L\), so the differences
+of these indices take at most \(2L+1\) values. By the Cauchy--Schwarz
+inequality,
+\[
+ N_L\ge n\ge\frac L2,\qquad
+ \mathcal E_L\ge\frac{n^4}{2L+1}\ge\frac{L^3}{48},\qquad
+ d_L\ge\frac{n^2-n}{2L}\ge\frac L8-\frac14 .
+\]
+\phantomsection\label{nt:XL}Each of the three terms in the definition of \(X_L\) is therefore at
+least \(\sqrt L/3\), whatever the value of \(r_L\). Hence
+\(\sqrt{N_L}X_L/L\ge1/(3\sqrt2)>1/5\). The number of dyadic \(L\) in
+\([64A+20,N/2]\) is unbounded as \(N\to\infty\), which contradicts
+\(\sum_L\sqrt{N_L}X_L/L\le A\). No finite bound serves all \(S\).
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{fig-spectrum.pdf}
+\caption{The coefficients \(\widehat\Theta(q)\) of
+Proposition~\ref{prop:example} drawn at \(l/(HJ)\) with \(l=hq\), for
+the columns \(h=16\) and \(h=17\) and for \(H=J=16\). The measure
+\(\mu_J\) charges only these points. The shaded interval \(I\) holds
+none of them.}
+\label{fig:spectrum}
+\end{figure}
+
+\section*{Open problems}
+
+\emph{Recurrence.} Does \eqref{eq:action} follow from the cone and
+population conditions alone? The recurrence condition can fail when
+both hold. Let \(h\) be a power of two, replace the measure
+\(\Theta=\Phi''\) of Section~\ref{sec:example} by \(\delta_0-1\), and
+take the velocity with stream function
+\(h^{-2}\mathrm{Re}(\Phi(ht)e(hx))\). Then every large \(J\) is
+unmarked in the band \(H=h\). This velocity is covered by
+\cite[Theorem~1.1]{Sh} with a single line. The question is what
+happens when unmarked bands occur in many columns at once.
+
+\emph{A common condition.} Is there a condition on the occupied
+frequencies that contains both Theorem~\ref{thm:main} and
+\cite[Theorem~1.1]{Sh}? The line condition allows shell populations
+of order \(L^{3/2}\) but asks for a description by lines in every
+band. Theorem~\ref{thm:main} allows any arrangement with at most
+\(D\) pairs in each vertical interval but asks for recurrence.
+
+\emph{Larger populations.} May the bound \(D\) grow with the band
+parameter \(H\)? The proof takes \(D\) independent of \(H\) in
+Lemma~\ref{lem:derivative}, where it controls
+\(\|\partial_1u\|_2\) by \(\sqrt D\,V\). Which rates of growth, if
+any, leave \eqref{eq:action} true?
+
+\emph{The tolerance.} Which powers of \(\epsilon\) can
+\eqref{eq:marked} hold with? The factor \(\epsilon^{-9/2}\) is the
+product of \(\epsilon^{-4}\) from the estimate on vertical slices and
+\(\epsilon^{-1/2}\) from the comparison of \(A_J\) with the average on
+a slice. We have no example showing that either power is needed.
+
+\emph{Higher dimensions.} Is there a version on \(\mathbb T^d\) for
+\(d\ge3\)? On \(\mathbb T^2\), incompressibility gives
+\(h\widehat u_1+l\widehat u_2=0\), so the cone condition bounds the
+second component by the first. In higher dimensions one component no
+longer determines the others, and it is not clear which components a
+spectral condition should constrain.
+
+\section*{Code and data availability}
+
+The proofs are analytic and use no numerical data or computer
+algebra. Figure~\ref{fig:spectrum} is drawn from the integer
+frequencies by the program \texttt{make\_figure.py}. The program
+\texttt{check.py}, with output \texttt{output.txt}, tests in a finite
+range the gaps, the interval lengths and the population count used in
+Proposition~\ref{prop:example}. They accompany the paper at
+\url{https://github.com/yspennstate/bv-mixing-vertical-counts}. No
+external dataset is required.
+
+The Math Brain repository \cite{MathBrain},
+\url{https://github.com/yspennstate/math-brain-public},
+documents the research infrastructure, and the Math Brain research
+atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments and project information}
+
+This work forms part of the Math Brain project. AI agents, OpenAI
+Codex and Claude (Anthropic), work on this project, connected to its
+shared research memory \cite{MathBrainPaper}. The Math Brain
+research atlas is available at
+\url{https://yspennstate.github.io/math-brain/}.
+The Math Brain repository \cite{MathBrain}, the description of
+its shared research memory \cite{MathBrainPaper} and the Brain
+framework repository \cite{BrainFramework} document the project
+and its infrastructure.
+
+\section*{Funding}
+
+The research presented in this paper was supported by the European
+Research Council (ERC) under the European Union's Horizon Europe
+research and innovation program (grant agreement No.~101041711).
+It was also supported by Convex Nexus Capital, by the Israel Science
+Foundation (grant 4101/25), and by Axia through the BRAG Research
+Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+The use of Claude in this work was supported by Anthropic through its AI for Science program.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Convex Nexus Capital and has a
+management role at Convex Nexus Capital. Convex Nexus Capital
+is included in the funding declaration.
+
+\section*{\texorpdfstring{\normalfont\Large\bfseries Declaration of generative AI and AI-assisted technologies}{Declaration of generative AI and AI-assisted technologies}}
+
+OpenAI Codex (GPT-6.3 Astra) prepared the mathematical exposition
+and the \LaTeX{} source of
+Sections~\ref{sec:intro}--\ref{sec:evolution} from the supplied
+arguments. Its work included the presentation of the scalar Poisson
+comparison, the two phase averages, the normalization of the
+translated Fej\'er kernel, the preservation of interval
+discrepancies, and the passage from the coefficient estimates to the
+transport inequality. The bounded-mass comparison in
+Sections~\ref{sec:comparison} and~\ref{sec:evolution} follows the
+separate argument using vertical segments and capped ball masses.
+Codex checked the cited mathematical statements of those sections
+against the public sources.
+
+Claude Sonnet 5.6 (Anthropic) followed the proofs of those sections
+with a separate check of Lemma~\ref{lem:vertical}. It constructed the family of
+Section~\ref{sec:example} and wrote its proof, the comparison with
+earlier theorems in Section~\ref{sec:intro}, the open problems, and
+the programs \texttt{make\_figure.py} and \texttt{check.py}. No formal
+proof assistant was used. The argument addresses a problem of Bressan
+\cite{Bressan} and, as in Leccese \cite[Section~4.1]{Lec}, works with
+active pairs selected by ball masses. The author set the research direction. The
+author takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+
+\bibitem{Bressan}
+A.~Bressan,
+\emph{A lemma and a conjecture on the cost of rearrangements},
+Rend. Sem. Mat. Univ. Padova \textbf{110} (2003), 97--102.
+
+\bibitem{CL}
+G.~Crippa and C.~De~Lellis,
+\emph{Estimates and regularity results for the DiPerna--Lions flow},
+J. Reine Angew. Math. \textbf{616} (2008), 15--46,
+\url{https://doi.org/10.1515/CRELLE.2008.016}.
+
+\bibitem{HSSS}
+M.~Had\v{z}i\'c, A.~Seeger, C.~K.~Smart and B.~Street,
+\emph{Singular integrals and a problem on mixing flows},
+Ann. Inst. H. Poincar\'e Anal. Non Lin\'eaire \textbf{35} (2018),
+no.~4, 921--943,
+\url{https://doi.org/10.1016/j.anihpc.2017.09.001}.
+
+\bibitem{Coo}
+W.~Cooperman,
+\emph{Exponential mixing by shear flows},
+SIAM J. Math. Anal. \textbf{55} (2023), no.~6, 7513--7528,
+\url{https://doi.org/10.1137/22M1513861}.
+Theorem numbers are those of
+\url{https://arxiv.org/abs/2206.14239v1}.
+
+\bibitem{Sh}
+Y.~Shmalo,
+\emph{A bounded variation mixing bound from line projections and
+additive energy}, Zenodo, 2026,
+\url{https://doi.org/10.5281/zenodo.25826443}.
+
+\bibitem{BC}
+A.~Bou-Rabee and W.~Cooperman,
+\emph{Superexponential mixing with shears and rotations},
+preprint, 2026,
+\href{https://arxiv.org/html/2612.03858v1}{arXiv:2612.03858v1}.
+
+\bibitem{Lec}
+G.~M.~Leccese,
+\emph{Mixing estimates beyond Bressan's conjecture},
+preprint, 2026,
+\href{https://arxiv.org/html/2612.11075v1}{arXiv:2612.11075v1}.
+
+\bibitem{Sto}
+D.~M.~Stolyarov,
+\emph{Hardy--Littlewood--Sobolev inequality for \(p=1\)},
+\emph{Sb. Math.} \textbf{213} (2022), no.~6, 844--889,
+\href{https://www.mathnet.ru/eng/sm9645}{doi:10.1070/SM9645}.
+Preprint:
+\href{https://arxiv.org/pdf/2010.05297v3}{arXiv:2010.05297v3}.
+
+\bibitem{MathBrain}
+Y.~Shmalo,
+\emph{Math research brain}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo,
+\emph{Math Brain: Shared, Auditable Memory for Multi-Agent
+Mathematical Research}, Zenodo, 2026,
+\url{https://doi.org/10.5281/zenodo.24156239}.
+
+\bibitem{BrainFramework}
+Y.~Shmalo,
+\emph{Brain Framework}, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\end{thebibliography}
+
+\section*{Table of notation}
+
+\normalsize
+\setlength{\tabcolsep}{4pt}
+\setlength{\extrarowheight}{1pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}p{0.52\linewidth}>{\centering\arraybackslash}p{0.10\linewidth}>{\centering\arraybackslash}p{0.10\linewidth}@{}}
+\toprule
+Symbol & Meaning & Section & Defined \\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Defined \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\(\mathbb R\) & Real line & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:T]{p.~\pageref*{nt:T}}} \\
+\(\mathbb Z\) & Integers & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:T]{p.~\pageref*{nt:T}}} \\
+\(\mathbb T\) & Unit circle with normalized Haar measure &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:T]{p.~\pageref*{nt:T}}} \\
+\(\mathbb T^2\) & Product torus of area one &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:T]{p.~\pageref*{nt:T}}} \\
+\((x,t)\) & Horizontal and vertical coordinates &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:coordinates]{p.~\pageref*{nt:coordinates}}} \\
+\((x_1,x_2)\) & Coordinates in the spatial comparison &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:coordinates]{p.~\pageref*{nt:coordinates}}} \\
+\(x_1\) & Horizontal coordinate of the center & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:xone]{p.~\pageref*{nt:xone}}} \\
+\(x_2\) & Vertical coordinate of the center & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:xtwo]{p.~\pageref*{nt:xtwo}}} \\
+\(\tau\) & Evolution time in the unit interval &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:time]{p.~\pageref*{nt:time}}} \\
+\(\pi\) & Circle constant & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:char]{p.~\pageref*{nt:char}}} \\
+\(i\) & Imaginary unit & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:char]{p.~\pageref*{nt:char}}} \\
+\(e(a)\) & Character \(\exp(2\pi i a)\) &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:char]{p.~\pageref*{nt:char}}} \\
+\(\mathbb Z^2\) & Integer frequency lattice & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:fourier]{p.~\pageref*{nt:fourier}}} \\
+\(\widehat{\cdot}\) & Fourier transform with negative exponent &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:fourier]{p.~\pageref*{nt:fourier}}} \\
+\(h\) & Horizontal integer frequency &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:fourier]{p.~\pageref*{nt:fourier}}} \\
+\(l\) & Vertical integer frequency &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:fourier]{p.~\pageref*{nt:fourier}}} \\
+\(j\) & Integer dyadic exponent & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:dyadic]{p.~\pageref*{nt:dyadic}}} \\
+\(2^j\) & Positive dyadic integer for \(j\ge0\) &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:dyadic]{p.~\pageref*{nt:dyadic}}} \\
+\(C\) & Variable positive upper bound & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:constants]{p.~\pageref*{nt:constants}}} \\
+\(c\) & Variable positive constant & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:constants]{p.~\pageref*{nt:constants}}} \\
+\(C_R\) & Upper bound depending only on \(R\) & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:constants]{p.~\pageref*{nt:constants}}} \\
+\(c_R\) & Positive constant depending only on \(R\) & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:constants]{p.~\pageref*{nt:constants}}} \\
+\(c'_R\) & Constant in the test coefficient & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:constants]{p.~\pageref*{nt:constants}}} \\
+\(c''_R\) & Constant in the smoothing proportion & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:constants]{p.~\pageref*{nt:constants}}} \\
+\(C_\psi\) & Bound depending on the cutoff & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:constants]{p.~\pageref*{nt:constants}}} \\
+\(C_{\psi,R}\) & Bound depending on cutoff and test radius & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:constants]{p.~\pageref*{nt:constants}}} \\
+\(C_N\) & Bound for the chosen decay exponent & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:constants]{p.~\pageref*{nt:constants}}} \\
+\(\log_2\) & Base-two logarithm & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:constants]{p.~\pageref*{nt:constants}}} \\
+\(\lfloor\cdot\rfloor\) & Floor & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:constants]{p.~\pageref*{nt:constants}}} \\
+\(\lceil\cdot\rceil\) & Ceiling & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:constants]{p.~\pageref*{nt:constants}}} \\
+\(\log\) & Natural logarithm &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:constants]{p.~\pageref*{nt:constants}}} \\
+\(u\) & Divergence-free velocity &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:u]{p.~\pageref*{nt:u}}} \\
+\(u_1\) & Horizontal velocity component & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:u]{p.~\pageref*{nt:u}}} \\
+\(u_2\) & Vertical velocity component & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:u]{p.~\pageref*{nt:u}}} \\
+\(\mathbb R^2\) & Euclidean plane & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:plane]{p.~\pageref*{nt:plane}}} \\
+\(L^1\) & Space of functions with integrable norm & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:Lone]{p.~\pageref*{nt:Lone}}} \\
+\(BV\) & Space of functions of bounded variation &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:BV]{p.~\pageref*{nt:BV}}} \\
+\(V\) & Spatial variation at a fixed time &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:V]{p.~\pageref*{nt:V}}} \\
+\(u_\tau\) & Velocity at fixed time \(\tau\) & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:V]{p.~\pageref*{nt:V}}} \\
+\(Du_\tau\) & Matrix-valued spatial derivative & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:V]{p.~\pageref*{nt:V}}} \\
+\(|Du_\tau|_F\) & Variation measure using the Frobenius norm & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:V]{p.~\pageref*{nt:V}}} \\
+\(\partial_\tau\) & Evolution derivative & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:operators]{p.~\pageref*{nt:operators}}} \\
+\(\partial_1\) & Horizontal derivative & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:operators]{p.~\pageref*{nt:operators}}} \\
+\(\partial_2\) & Vertical derivative & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:operators]{p.~\pageref*{nt:operators}}} \\
+\(\partial_t\) & Vertical derivative in \((x,t)\) & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:operators]{p.~\pageref*{nt:operators}}} \\
+\(\operatorname{div}\) & Spatial divergence & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:operators]{p.~\pageref*{nt:operators}}} \\
+\(\mathbf1\) & Indicator function & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:operators]{p.~\pageref*{nt:operators}}} \\
+\(f\) & Transported first color &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:f]{p.~\pageref*{nt:f}}} \\
+\(1-f\) & Transported second color &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:f]{p.~\pageref*{nt:f}}} \\
+\((h,l)\) & Occupied pair when its velocity coefficient is nonzero &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:occupied]{p.~\pageref*{nt:occupied}}} \\
+\(\widehat u\) & Vector Fourier coefficient & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:occupied]{p.~\pageref*{nt:occupied}}} \\
+\(\widehat u_1\) & Horizontal component coefficient & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:occupied]{p.~\pageref*{nt:occupied}}} \\
+\(\widehat u_2\) & Vertical component coefficient & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:occupied]{p.~\pageref*{nt:occupied}}} \\
+\(H\) & Dyadic horizontal band size &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:H]{p.~\pageref*{nt:H}}} \\
+\(D\) & Uniform population bound per vertical interval &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:D]{p.~\pageref*{nt:D}}} \\
+\(\psi\) & Fixed smooth horizontal cutoff &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:psi]{p.~\pageref*{nt:psi}}} \\
+\(C_c^\infty\) & Smooth compactly supported functions & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:smoothcompact]{p.~\pageref*{nt:smoothcompact}}} \\
+\(b_{h,l}\) & Filtered vertical derivative coefficient &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:bcoef]{p.~\pageref*{nt:bcoef}}} \\
+\(d_l\) & Nonnegative coefficient norm at \(l\) & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:dcoef]{p.~\pageref*{nt:dcoef}}} \\
+\(d_l^2\) & Sum of squared coefficients at ordinate \(l\) &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:dcoef]{p.~\pageref*{nt:dcoef}}} \\
+\(J\) & Dyadic vertical scale index \(2^j\) &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:J]{p.~\pageref*{nt:J}}} \\
+\(HJ\) & Vertical frequency scale in a band & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:HJ]{p.~\pageref*{nt:HJ}}} \\
+\(s\) & Smoothing length \(1/(HJ)\) in a band &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:s]{p.~\pageref*{nt:s}}} \\
+\(A_J\) & Nonnegative band energy &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:AJ]{p.~\pageref*{nt:AJ}}} \\
+\(A_J^2\) & Exponentially weighted band energy squared & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:AJ]{p.~\pageref*{nt:AJ}}} \\
+\(\mu_J\) & Rescaled squared-coefficient measure &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:mu]{p.~\pageref*{nt:mu}}} \\
+\(\delta_z\) & Unit point mass at \(z\) &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:pointmass]{p.~\pageref*{nt:pointmass}}} \\
+\(z\) & Location of a point mass & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:pointmass]{p.~\pageref*{nt:pointmass}}} \\
+\(R\) & Radius of the interval test &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:R]{p.~\pageref*{nt:R}}} \\
+\(\epsilon\) & Spectral discrepancy tolerance &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:epsilon]{p.~\pageref*{nt:epsilon}}} \\
+\(I\) & Witness interval with arbitrary endpoint convention &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:mark]{p.~\pageref*{nt:mark}}} \\
+\(|I|\) & Length of the interval &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:mark]{p.~\pageref*{nt:mark}}} \\
+\(J\text{ marked}\) & Positive energy and discrepancy at least \(\epsilon A_J^2\) & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:mark]{p.~\pageref*{nt:mark}}} \\
+\(k\) & Length of each recurrence block &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:k]{p.~\pageref*{nt:k}}} \\
+\(x\) & Spatial center in a ball integral & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:ball]{p.~\pageref*{nt:ball}}} \\
+\(y\) & Second spatial point & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:ball]{p.~\pageref*{nt:ball}}} \\
+\(y_1\) & Horizontal coordinate of the second point & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:yone]{p.~\pageref*{nt:yone}}} \\
+\(y_2\) & Vertical coordinate of the second point & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:ytwo]{p.~\pageref*{nt:ytwo}}} \\
+\(\rho\) & Ball radius or distance between points & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:ball]{p.~\pageref*{nt:ball}}} \\
+\(|y-x|\) & Flat torus distance & \mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:ball]{p.~\pageref*{nt:ball}}} \\
+\(B_\rho(x)\) & Open torus ball of radius \(\rho\) &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:ball]{p.~\pageref*{nt:ball}}} \\
+\(\varepsilon\) & Terminal spatial mixing radius &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:spatial]{p.~\pageref*{nt:spatial}}} \\
+\(\eta\) & Area of centers seeing both terminal colors &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:eta]{p.~\pageref*{nt:eta}}} \\
+\(r\) & Upper dyadic radius in the action estimate &
+\mbox{\S\ref{sec:model}} & \mbox{\hyperref[nt:r]{p.~\pageref*{nt:r}}} \\
+\(\sigma\) & Finite complex measure on the circle &
+\mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:sigma]{p.~\pageref*{nt:sigma}}} \\
+\(\|\sigma\|\) & Total variation of the scalar measure &
+\mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:sigma]{p.~\pageref*{nt:sigma}}} \\
+\(v\) & Positive Poisson smoothing length & \mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:poisson]{p.~\pageref*{nt:poisson}}} \\
+\(n\) & Integer circle frequency & \mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:poisson]{p.~\pageref*{nt:poisson}}} \\
+\(\widehat\sigma\) & Fourier coefficients of the measure & \mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:poisson]{p.~\pageref*{nt:poisson}}} \\
+\(P_v\) & Poisson kernel at smoothing length \(v\) &
+\mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:poisson]{p.~\pageref*{nt:poisson}}} \\
+\(P_s\) & Poisson kernel at length \(s\) & \mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:Ps]{p.~\pageref*{nt:Ps}}} \\
+\(\sigma_v\) & Poisson smoothing of the measure &
+\mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:smoothed]{p.~\pageref*{nt:smoothed}}} \\
+\(\sigma_s\) & Poisson smoothing \(P_s*\sigma\) & \mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:sigmas]{p.~\pageref*{nt:sigmas}}} \\
+\(*\) & Convolution on the indicated group &
+\mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:conv]{p.~\pageref*{nt:conv}}} \\
+\(w\) & Unit-integral exponential weight on the line &
+\mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:weight]{p.~\pageref*{nt:weight}}} \\
+\(\xi\) & Real frequency variable & \mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:weight]{p.~\pageref*{nt:weight}}} \\
+\(s\) & Dyadic scalar length at most one & \mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:scalarenergy]{p.~\pageref*{nt:scalarenergy}}} \\
+\(a_s\) & Nonnegative scalar energy &
+\mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:scalarenergy]{p.~\pageref*{nt:scalarenergy}}} \\
+\(a_s^2\) & Squared energy \(2\pi s\|\sigma_s\|_2^2\) & \mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:scalarenergy]{p.~\pageref*{nt:scalarenergy}}} \\
+\(\nu_s\) & Rescaled scalar spectral measure &
+\mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:nu]{p.~\pageref*{nt:nu}}} \\
+\(\|\cdot\|_p\) & Function norm for \(1\le p\le\infty\) & \mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:norms]{p.~\pageref*{nt:norms}}} \\
+\(s\text{ exceptional}\) & Positive energy and discrepancy at least \(\epsilon a_s^2\) & \mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:exceptional]{p.~\pageref*{nt:exceptional}}} \\
+\(\phi\) & Smooth signed interval test &
+\mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:phi]{p.~\pageref*{nt:phi}}} \\
+\(t\) & Smaller smoothing length in the scalar proof &
+\mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:smallscale]{p.~\pageref*{nt:smallscale}}} \\
+\(P_t\) & Poisson kernel at the smaller length & \mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:Pt]{p.~\pageref*{nt:Pt}}} \\
+\(\sigma_t\) & Poisson smoothing at the smaller length & \mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:sigmat]{p.~\pageref*{nt:sigmat}}} \\
+\(a_t\) & Nonnegative energy at length \(t\) & \mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:at]{p.~\pageref*{nt:at}}} \\
+\(a_t^2\) & Squared energy \(2\pi t\|\sigma_t\|_2^2\) & \mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:at]{p.~\pageref*{nt:at}}} \\
+\(\delta\) & Auxiliary smoothing proportion &
+\mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:delta]{p.~\pageref*{nt:delta}}} \\
+\(d\) & Ratio \(\delta t/s\) &
+\mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:d]{p.~\pageref*{nt:d}}} \\
+\(D_0\) & Kernel parameter \(1-d\) &
+\mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:Dzero]{p.~\pageref*{nt:Dzero}}} \\
+\(r_0\) & Kernel parameter \((1-\delta)t/s\) &
+\mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:rzero]{p.~\pageref*{nt:rzero}}} \\
+\(g\) & Initially smoothed scalar measure in the scalar proof &
+\mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:gscalar]{p.~\pageref*{nt:gscalar}}} \\
+\(\widehat g\) & Fourier coefficients of \(\sigma_{\delta t}\) & \mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:gscalar]{p.~\pageref*{nt:gscalar}}} \\
+\(e^{4\pi d|\xi|}\) & Compensation for initial smoothing & \mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:m]{p.~\pageref*{nt:m}}} \\
+\(m\) & Exponentially compensated test integral &
+\mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:m]{p.~\pageref*{nt:m}}} \\
+\(H_0\) & Real test symbol of zero integral &
+\mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:Haux]{p.~\pageref*{nt:Haux}}} \\
+\(B\) & Inverse Fourier transform of \(H_0\) &
+\mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:Baux]{p.~\pageref*{nt:Baux}}} \\
+\(u\) & Real argument of the comparison kernels & \mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:Baux]{p.~\pageref*{nt:Baux}}} \\
+\(u^2\) & Squared distance of the argument from zero & \mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:usquare]{p.~\pageref*{nt:usquare}}} \\
+\(\operatorname{Re}\) & Real part & \mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:Baux]{p.~\pageref*{nt:Baux}}} \\
+\(b\) & Positive kernel scale & \mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:K]{p.~\pageref*{nt:K}}} \\
+\(K_b\) & Rational comparison kernel on the line &
+\mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:K]{p.~\pageref*{nt:K}}} \\
+\(K_{r_0}\) & Smaller comparison kernel & \mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:K]{p.~\pageref*{nt:K}}} \\
+\(K_{D_0}\) & Dominating comparison kernel & \mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:K]{p.~\pageref*{nt:K}}} \\
+\(\lambda\) & Positive test coefficient \(c'_R\epsilon\) &
+\mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:lambda]{p.~\pageref*{nt:lambda}}} \\
+\(D'\) & Enlarged parameter \(1+\delta-d\) &
+\mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:Dprime]{p.~\pageref*{nt:Dprime}}} \\
+\(K_{D'}\) & Enlarged comparison kernel & \mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:Dprime]{p.~\pageref*{nt:Dprime}}} \\
+\(P_{D's}\) & Poisson kernel at length \(D's\) & \mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:Dprime]{p.~\pageref*{nt:Dprime}}} \\
+\(L(v)\) & First norm after Poisson smoothing &
+\mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:firstnorm]{p.~\pageref*{nt:firstnorm}}} \\
+\(P_{s-\delta t}\) & Kernel for the remaining smoothing length & \mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:Prem]{p.~\pageref*{nt:Prem}}} \\
+\(P_{\delta s}\) & Kernel for the additional smoothing & \mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:Pdelta]{p.~\pageref*{nt:Pdelta}}} \\
+\(\Delta\) & Loss \(L(\delta t)-L(s)\) &
+\mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:loss]{p.~\pageref*{nt:loss}}} \\
+\(\delta^{-1/2}\) & Factor in the smoothing loss & \mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:lossfactor]{p.~\pageref*{nt:lossfactor}}} \\
+\(\epsilon^2\) & Squared tolerance in the contraction & \mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:epssquare]{p.~\pageref*{nt:epssquare}}} \\
+\(b\) & Algebraic error \(C\delta^{-1/2}\Delta\) & \mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:algebra]{p.~\pageref*{nt:algebra}}} \\
+\(b^2\) & Squared algebraic error & \mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:bsquare]{p.~\pageref*{nt:bsquare}}} \\
+\(q\) & Coefficient at least \(1/2\) in the square bound & \mbox{\S\ref{sec:scalar}} & \mbox{\hyperref[nt:qbound]{p.~\pageref*{nt:qbound}}} \\
+\(F\) & Polynomial with filtered coefficients &
+\mbox{\S\ref{sec:fejer}} & \mbox{\hyperref[nt:F]{p.~\pageref*{nt:F}}} \\
+\(\beta\) & Relative kernel width \(c_R\epsilon\) &
+\mbox{\S\ref{sec:fejer}} & \mbox{\hyperref[nt:beta]{p.~\pageref*{nt:beta}}} \\
+\(e^{4\pi\beta}\) & Upper factor for the translated weight & \mbox{\S\ref{sec:fejer}} & \mbox{\hyperref[nt:expplus]{p.~\pageref*{nt:expplus}}} \\
+\(e^{-4\pi\beta}\) & Lower factor for the translated weight & \mbox{\S\ref{sec:fejer}} & \mbox{\hyperref[nt:expminus]{p.~\pageref*{nt:expminus}}} \\
+\(M\) & Order \(1+\lfloor\beta H\rfloor\) &
+\mbox{\S\ref{sec:fejer}} & \mbox{\hyperref[nt:M]{p.~\pageref*{nt:M}}} \\
+\(M^2\) & Squared kernel order in the normalization & \mbox{\S\ref{sec:fejer}} & \mbox{\hyperref[nt:Msquare]{p.~\pageref*{nt:Msquare}}} \\
+\(\mathcal{K}_M\) & Nonnegative Fej\'er kernel of integral one &
+\mbox{\S\ref{sec:fejer}} & \mbox{\hyperref[nt:Fejer]{p.~\pageref*{nt:Fejer}}} \\
+\(q\) & Integer Fej\'er frequency & \mbox{\S\ref{sec:fejer}} & \mbox{\hyperref[nt:p]{p.~\pageref*{nt:p}}} \\
+\((\cdot)_+\) & Positive part & \mbox{\S\ref{sec:fejer}} & \mbox{\hyperref[nt:p]{p.~\pageref*{nt:p}}} \\
+\(p_q\) & Triangular Fourier coefficient &
+\mbox{\S\ref{sec:fejer}} & \mbox{\hyperref[nt:p]{p.~\pageref*{nt:p}}} \\
+\(p_q^2\) & Squared triangular coefficient & \mbox{\S\ref{sec:fejer}} & \mbox{\hyperref[nt:pqsquare]{p.~\pageref*{nt:pqsquare}}} \\
+\(p_{n-l}\) & Coefficient for the shift from \(l\) to \(n\) & \mbox{\S\ref{sec:fejer}} & \mbox{\hyperref[nt:shiftcoef]{p.~\pageref*{nt:shiftcoef}}} \\
+\(p_{n-l}^2\) & Squared weight of that shift & \mbox{\S\ref{sec:fejer}} & \mbox{\hyperref[nt:shiftweight]{p.~\pageref*{nt:shiftweight}}} \\
+\(L_M\) & Sum of squared Fej\'er coefficients &
+\mbox{\S\ref{sec:fejer}} & \mbox{\hyperref[nt:Lkernel]{p.~\pageref*{nt:Lkernel}}} \\
+\(L_M/H\) & Scale factor in the mean spectral measure & \mbox{\S\ref{sec:fejer}} & \mbox{\hyperref[nt:LMoverH]{p.~\pageref*{nt:LMoverH}}} \\
+\(H/L_M\) & Reciprocal scale factor & \mbox{\S\ref{sec:fejer}} & \mbox{\hyperref[nt:HoverLM]{p.~\pageref*{nt:HoverLM}}} \\
+\(F^{x,y}\) & Translated kernel times a vertical slice &
+\mbox{\S\ref{sec:fejer}} & \mbox{\hyperref[nt:slice]{p.~\pageref*{nt:slice}}} \\
+\(x\) & Uniform horizontal slice coordinate & \mbox{\S\ref{sec:fejer}} & \mbox{\hyperref[nt:slicex]{p.~\pageref*{nt:slicex}}} \\
+\(y\) & Independent uniform kernel translation & \mbox{\S\ref{sec:fejer}} & \mbox{\hyperref[nt:slicey]{p.~\pageref*{nt:slicey}}} \\
+\(\widehat F^{x,y}\) & Fourier coefficients of the translated slice & \mbox{\S\ref{sec:fejer}} & \mbox{\hyperref[nt:slicefourier]{p.~\pageref*{nt:slicefourier}}} \\
+\(\mathbb E\) & Average over independent uniform phases &
+\mbox{\S\ref{sec:fejer}} & \mbox{\hyperref[nt:average]{p.~\pageref*{nt:average}}} \\
+\(a_s(x,y)\) & Scalar energy of one slice & \mbox{\S\ref{sec:fejer}} & \mbox{\hyperref[nt:sliceenergy]{p.~\pageref*{nt:sliceenergy}}} \\
+\(a_s(x,y)^2\) & Squared slice energy & \mbox{\S\ref{sec:fejer}} & \mbox{\hyperref[nt:sliceenergy]{p.~\pageref*{nt:sliceenergy}}} \\
+\(\nu_s^{x,y}\) & Spectral measure of one slice & \mbox{\S\ref{sec:fejer}} & \mbox{\hyperref[nt:sliceenergy]{p.~\pageref*{nt:sliceenergy}}} \\
+\(\bar a_s^2\) & Mean squared slice energy & \mbox{\S\ref{sec:fejer}} & \mbox{\hyperref[nt:bars]{p.~\pageref*{nt:bars}}} \\
+\(\bar a_s\) & Root mean square slice energy &
+\mbox{\S\ref{sec:fejer}} & \mbox{\hyperref[nt:bars]{p.~\pageref*{nt:bars}}} \\
+\(\bar\nu_s\) & Mean slice measure &
+\mbox{\S\ref{sec:fejer}} & \mbox{\hyperref[nt:bars]{p.~\pageref*{nt:bars}}} \\
+\(\pi_s\) & Probability measure of the kernel shifts &
+\mbox{\S\ref{sec:fejer}} & \mbox{\hyperref[nt:pi]{p.~\pageref*{nt:pi}}} \\
+\(\operatorname{supp}\) & Closed support of a measure & \mbox{\S\ref{sec:fejer}} & \mbox{\hyperref[nt:pi]{p.~\pageref*{nt:pi}}} \\
+\(a\) & Length of the witness interval & \mbox{\S\ref{sec:fejer}} & \mbox{\hyperref[nt:Iprime]{p.~\pageref*{nt:Iprime}}} \\
+\(I'\) & Enlarged or trimmed witness interval &
+\mbox{\S\ref{sec:fejer}} & \mbox{\hyperref[nt:Iprime]{p.~\pageref*{nt:Iprime}}} \\
+\(X_s\) & Exceptional phase pairs on the chosen interval &
+\mbox{\S\ref{sec:fejer}} & \mbox{\hyperref[nt:X]{p.~\pageref*{nt:X}}} \\
+\(\epsilon^{-4}\) & Power of the tolerance in the slice estimate & \mbox{\S\ref{sec:fejer}} & \mbox{\hyperref[nt:epsfour]{p.~\pageref*{nt:epsfour}}} \\
+\(\epsilon^{-1/2}\) & Tolerance factor comparing \(A_J\) with \(\bar a_s\) & \mbox{\S\ref{sec:fejer}} & \mbox{\hyperref[nt:epshalf]{p.~\pageref*{nt:epshalf}}} \\
+\(\epsilon^{-9/2}\) & Power of the tolerance in the marked-scale bound & \mbox{\S\ref{sec:fejer}} & \mbox{\hyperref[nt:epspower]{p.~\pageref*{nt:epspower}}} \\
+\(\Psi_H\) & Horizontal multiplier with symbol \(\psi(h/H)\) &
+\mbox{\S\ref{sec:fejer}} & \mbox{\hyperref[nt:Psi]{p.~\pageref*{nt:Psi}}} \\
+\(\check\psi\) & Inverse Fourier transform of the cutoff &
+\mbox{\S\ref{sec:fejer}} & \mbox{\hyperref[nt:inverse]{p.~\pageref*{nt:inverse}}} \\
+\(W\) & Uniform weighted absolute octave sum &
+\mbox{\S\ref{sec:spatial}} & \mbox{\hyperref[nt:W]{p.~\pageref*{nt:W}}} \\
+\(J'\) & Later or equal dyadic scale & \mbox{\S\ref{sec:spatial}} & \mbox{\hyperref[nt:later]{p.~\pageref*{nt:later}}} \\
+\(A_{J'}\) & Energy at the comparison scale & \mbox{\S\ref{sec:spatial}} & \mbox{\hyperref[nt:AJlater]{p.~\pageref*{nt:AJlater}}} \\
+\(A_1\) & Band energy at \(J=1\) & \mbox{\S\ref{sec:spatial}} & \mbox{\hyperref[nt:Aone]{p.~\pageref*{nt:Aone}}} \\
+\(P_J\) & Mass on the positive shell &
+\mbox{\S\ref{sec:spatial}} & \mbox{\hyperref[nt:PN]{p.~\pageref*{nt:PN}}} \\
+\(N_J\) & Mass on the negative shell &
+\mbox{\S\ref{sec:spatial}} & \mbox{\hyperref[nt:PN]{p.~\pageref*{nt:PN}}} \\
+\(\gamma\) & Uniform relative imbalance parameter &
+\mbox{\S\ref{sec:spatial}} & \mbox{\hyperref[nt:gamma]{p.~\pageref*{nt:gamma}}} \\
+\(G\) & Function in the distribution estimate & \mbox{\S\ref{sec:spatial}} & \mbox{\hyperref[nt:weak]{p.~\pageref*{nt:weak}}} \\
+\(a\) & Positive distribution level & \mbox{\S\ref{sec:spatial}} & \mbox{\hyperref[nt:weak]{p.~\pageref*{nt:weak}}} \\
+\(\|\cdot\|_{1,\infty}\) & Weak \(L^1\) quasi-norm &
+\mbox{\S\ref{sec:spatial}} & \mbox{\hyperref[nt:weak]{p.~\pageref*{nt:weak}}} \\
+\(K\) & Rapidly decreasing annular kernel & \mbox{\S\ref{sec:spatial}} & \mbox{\hyperref[nt:annulus]{p.~\pageref*{nt:annulus}}} \\
+\(z\) & Spatial displacement in the kernel estimate & \mbox{\S\ref{sec:spatial}} & \mbox{\hyperref[nt:annulus]{p.~\pageref*{nt:annulus}}} \\
+\(\ell\) & Side length of a decomposition square & \mbox{\S\ref{sec:spatial}} & \mbox{\hyperref[nt:side]{p.~\pageref*{nt:side}}} \\
+\((\xi_1,\xi_2)\) & Planar frequency coordinates & \mbox{\S\ref{sec:spatial}} & \mbox{\hyperref[nt:freqplane]{p.~\pageref*{nt:freqplane}}} \\
+\(\xi_1\) & Horizontal frequency coordinate & \mbox{\S\ref{sec:spatial}} & \mbox{\hyperref[nt:xifirst]{p.~\pageref*{nt:xifirst}}} \\
+\(\xi_2\) & Vertical frequency coordinate & \mbox{\S\ref{sec:spatial}} & \mbox{\hyperref[nt:xisecond]{p.~\pageref*{nt:xisecond}}} \\
+\(\chi\) & Even smooth low frequency cutoff &
+\mbox{\S\ref{sec:spatial}} & \mbox{\hyperref[nt:chi]{p.~\pageref*{nt:chi}}} \\
+\(\varphi\) & Difference \(\chi(v)-\chi(2v)\) &
+\mbox{\S\ref{sec:spatial}} & \mbox{\hyperref[nt:chi]{p.~\pageref*{nt:chi}}} \\
+\(L\) & Positive dyadic slope scale &
+\mbox{\S\ref{sec:spatial}} & \mbox{\hyperref[nt:slope]{p.~\pageref*{nt:slope}}} \\
+\(G_L\) & Positive horizontal slope piece of a derivative &
+\mbox{\S\ref{sec:spatial}} & \mbox{\hyperref[nt:slope]{p.~\pageref*{nt:slope}}} \\
+\(G_{L,H}\) & Sharp horizontal octave of \(G_L\) &
+\mbox{\S\ref{sec:spatial}} & \mbox{\hyperref[nt:GLH]{p.~\pageref*{nt:GLH}}} \\
+\(B\) & Smaller dyadic horizontal octave & \mbox{\S\ref{sec:spatial}} & \mbox{\hyperref[nt:loweroctave]{p.~\pageref*{nt:loweroctave}}} \\
+\(G_{L,B}\) & Slope piece at the smaller octave & \mbox{\S\ref{sec:spatial}} & \mbox{\hyperref[nt:loweroctave]{p.~\pageref*{nt:loweroctave}}} \\
+\(v\) & Smooth probability convolution of the velocity &
+\mbox{\S\ref{sec:comparison}} & \mbox{\hyperref[nt:v]{p.~\pageref*{nt:v}}} \\
+\(v_1\) & Smoothed horizontal velocity & \mbox{\S\ref{sec:comparison}} & \mbox{\hyperref[nt:v]{p.~\pageref*{nt:v}}} \\
+\(v_2\) & Smoothed vertical velocity & \mbox{\S\ref{sec:comparison}} & \mbox{\hyperref[nt:v]{p.~\pageref*{nt:v}}} \\
+\(w_0\) & Horizontally oscillating part of \(v\) &
+\mbox{\S\ref{sec:comparison}} & \mbox{\hyperref[nt:osc]{p.~\pageref*{nt:osc}}} \\
+\(E\) & Integrable bound for the increments in \eqref{eq:increments} &
+\mbox{\S\ref{sec:comparison}} & \mbox{\hyperref[nt:E]{p.~\pageref*{nt:E}}} \\
+\(M_i\) & Centered interval maximal operator in coordinate \(i\) &
+\mbox{\S\ref{sec:comparison}} & \mbox{\hyperref[nt:maximal]{p.~\pageref*{nt:maximal}}} \\
+\(M_1\) & Horizontal maximal operator & \mbox{\S\ref{sec:comparison}} & \mbox{\hyperref[nt:maximal]{p.~\pageref*{nt:maximal}}} \\
+\(M_2\) & Vertical maximal operator & \mbox{\S\ref{sec:comparison}} & \mbox{\hyperref[nt:maximal]{p.~\pageref*{nt:maximal}}} \\
+\(s\) & Dyadic spatial length with \(s/2<\rho\le s\) & \mbox{\S\ref{sec:comparison}} & \mbox{\hyperref[nt:spatialscale]{p.~\pageref*{nt:spatialscale}}} \\
+\(P_{1/s}^{\,x}\) & Smooth horizontal low frequency projection &
+\mbox{\S\ref{sec:comparison}} & \mbox{\hyperref[nt:cutoff]{p.~\pageref*{nt:cutoff}}} \\
+\(m\) & Dyadic relative horizontal band size &
+\mbox{\S\ref{sec:comparison}} & \mbox{\hyperref[nt:mindex]{p.~\pageref*{nt:mindex}}} \\
+\(B\) & Horizontal band size \(m/s\) &
+\mbox{\S\ref{sec:comparison}} & \mbox{\hyperref[nt:mindex]{p.~\pageref*{nt:mindex}}} \\
+\(B^2\) & Derivative kernel scale \((m/s)^2\) & \mbox{\S\ref{sec:comparison}} & \mbox{\hyperref[nt:Bsquare]{p.~\pageref*{nt:Bsquare}}} \\
+\(D_m\) & Maximal vertical change of a derivative band &
+\mbox{\S\ref{sec:comparison}} & \mbox{\hyperref[nt:Dm]{p.~\pageref*{nt:Dm}}} \\
+\(a\) & Horizontal displacement in \(D_m\) & \mbox{\S\ref{sec:comparison}} & \mbox{\hyperref[nt:Dm]{p.~\pageref*{nt:Dm}}} \\
+\(b\) & Vertical displacement in \(D_m\) & \mbox{\S\ref{sec:comparison}} & \mbox{\hyperref[nt:Dm]{p.~\pageref*{nt:Dm}}} \\
+\(N\) & Kernel decay exponent greater than two & \mbox{\S\ref{sec:comparison}} & \mbox{\hyperref[nt:decay]{p.~\pageref*{nt:decay}}} \\
+\(g\) & Color density of mass one half &
+\mbox{\S\ref{sec:comparison}} & \mbox{\hyperref[nt:g]{p.~\pageref*{nt:g}}} \\
+\(m_g\) & Color mass in a ball &
+\mbox{\S\ref{sec:comparison}} & \mbox{\hyperref[nt:mass]{p.~\pageref*{nt:mass}}} \\
+\(b\) & Positive mass cap smaller than one half &
+\mbox{\S\ref{sec:comparison}} & \mbox{\hyperref[nt:cap]{p.~\pageref*{nt:cap}}} \\
+\(\Pi\) & Pair measure selected by the ball mass &
+\mbox{\S\ref{sec:comparison}} & \mbox{\hyperref[nt:plan]{p.~\pageref*{nt:plan}}} \\
+\(z\) & Point crossed by the vertical segment & \mbox{\S\ref{sec:comparison}} & \mbox{\hyperref[nt:crosspoint]{p.~\pageref*{nt:crosspoint}}} \\
+\(z_2\) & Vertical coordinate of the crossing point & \mbox{\S\ref{sec:comparison}} & \mbox{\hyperref[nt:crosspoint]{p.~\pageref*{nt:crosspoint}}} \\
+\(R_z\) & Least ball radius about \(z\) of mass \(b\) &
+\mbox{\S\ref{sec:comparison}} & \mbox{\hyperref[nt:Rz]{p.~\pageref*{nt:Rz}}} \\
+\(B_{R_z}(z)\) & Ball about the crossing point of mass \(b\) & \mbox{\S\ref{sec:comparison}} & \mbox{\hyperref[nt:BRz]{p.~\pageref*{nt:BRz}}} \\
+\(t\) & Vertical distance from the first endpoint to \(z\) &
+\mbox{\S\ref{sec:comparison}} & \mbox{\hyperref[nt:crossing]{p.~\pageref*{nt:crossing}}} \\
+\(a\) & Horizontal separation in the crossing argument &
+\mbox{\S\ref{sec:comparison}} & \mbox{\hyperref[nt:crossing]{p.~\pageref*{nt:crossing}}} \\
+\(q\) & Vertical distance from \(z\) to the second endpoint &
+\mbox{\S\ref{sec:comparison}} & \mbox{\hyperref[nt:crossing]{p.~\pageref*{nt:crossing}}} \\
+\(a^2\) & Squared horizontal separation & \mbox{\S\ref{sec:comparison}} & \mbox{\hyperref[nt:asquare]{p.~\pageref*{nt:asquare}}} \\
+\(\rho^2\) & Squared distance \(a^2+(t+q)^2\) & \mbox{\S\ref{sec:comparison}} & \mbox{\hyperref[nt:rhosquare]{p.~\pageref*{nt:rhosquare}}} \\
+\(\mathcal{Q}_b\) & Integral of capped masses over centers and radii &
+\mbox{\S\ref{sec:evolution}} & \mbox{\hyperref[nt:Q]{p.~\pageref*{nt:Q}}} \\
+\(e_0\) & Error in the smoothed transport flux &
+\mbox{\S\ref{sec:evolution}} & \mbox{\hyperref[nt:flux]{p.~\pageref*{nt:flux}}} \\
+\(\nabla_x\) & Gradient in the center variable & \mbox{\S\ref{sec:evolution}} & \mbox{\hyperref[nt:gradient]{p.~\pageref*{nt:gradient}}} \\
+\(\partial B_\rho(x)\) & Boundary circle & \mbox{\S\ref{sec:evolution}} & \mbox{\hyperref[nt:gradient]{p.~\pageref*{nt:gradient}}} \\
+\(n\) & Outward unit normal & \mbox{\S\ref{sec:evolution}} & \mbox{\hyperref[nt:normal]{p.~\pageref*{nt:normal}}} \\
+\(dS_y\) & Arclength element & \mbox{\S\ref{sec:evolution}} & \mbox{\hyperref[nt:normal]{p.~\pageref*{nt:normal}}} \\
+\(u_\alpha\) & Spatially smoothed velocity & \mbox{\S\ref{sec:evolution}} & \mbox{\hyperref[nt:mollifier]{p.~\pageref*{nt:mollifier}}} \\
+\(f_\alpha\) & Spatially smoothed color density & \mbox{\S\ref{sec:evolution}} & \mbox{\hyperref[nt:mollifier]{p.~\pageref*{nt:mollifier}}} \\
+\((uf)_\alpha\) & Spatially smoothed transport flux & \mbox{\S\ref{sec:evolution}} & \mbox{\hyperref[nt:mollifier]{p.~\pageref*{nt:mollifier}}} \\
+\(\alpha\) & Width of the spatial approximate identity &
+\mbox{\S\ref{sec:evolution}} & \mbox{\hyperref[nt:mollifier]{p.~\pageref*{nt:mollifier}}} \\
+\(\Gamma\) & One-sided series of modulated kernels & \mbox{\S\ref{sec:example}} & \mbox{\hyperref[nt:Gamma]{p.~\pageref*{nt:Gamma}}} \\
+\(\omega\) & Riesz product measure & \mbox{\S\ref{sec:example}} & \mbox{\hyperref[nt:omega]{p.~\pageref*{nt:omega}}} \\
+\(\Lambda\) & Spectrum of the Riesz product & \mbox{\S\ref{sec:example}} & \mbox{\hyperref[nt:Lambdaset]{p.~\pageref*{nt:Lambdaset}}} \\
+\(\Theta\) & Vertical profile measure of mean zero & \mbox{\S\ref{sec:example}} & \mbox{\hyperref[nt:Theta]{p.~\pageref*{nt:Theta}}} \\
+\(q\) & Positive integer multiple of a column & \mbox{\S\ref{sec:example}} & \mbox{\hyperref[nt:q]{p.~\pageref*{nt:q}}} \\
+\(\Phi\) & Second primitive of the profile & \mbox{\S\ref{sec:example}} & \mbox{\hyperref[nt:Phi]{p.~\pageref*{nt:Phi}}} \\
+\(\kappa_m\) & Time coefficient of the two columns $4^m$, $4^m+1$ & \mbox{\S\ref{sec:example}} & \mbox{\hyperref[nt:kappa]{p.~\pageref*{nt:kappa}}} \\
+\(\Xi\) & Stream function of the family & \mbox{\S\ref{sec:example}} & \mbox{\hyperref[nt:Xi]{p.~\pageref*{nt:Xi}}} \\
+\(I\) & Vertical interval free of spectral mass & \mbox{\S\ref{sec:example}} & \mbox{\hyperref[nt:Iint]{p.~\pageref*{nt:Iint}}} \\
+\(N\) & Length of the columns in the test set & \mbox{\S\ref{sec:example}} & \mbox{\hyperref[nt:Sset]{p.~\pageref*{nt:Sset}}} \\
+\(S\) & Finite test set of occupied frequencies & \mbox{\S\ref{sec:example}} & \mbox{\hyperref[nt:Sset]{p.~\pageref*{nt:Sset}}} \\
+\(\Lambda_i\) & Lines of the spectral condition of the cited work & \mbox{\S\ref{sec:example}} & \mbox{\hyperref[nt:Abound]{p.~\pageref*{nt:Abound}}} \\
+\(m_i\) & Lower frequency bound of a line & \mbox{\S\ref{sec:example}} & \mbox{\hyperref[nt:lineq]{p.~\pageref*{nt:lineq}}} \\
+\(M_i\) & Upper frequency bound of a line & \mbox{\S\ref{sec:example}} & \mbox{\hyperref[nt:Tn]{p.~\pageref*{nt:Tn}}} \\
+\(T_i,\ n_i\) & Degree threshold and count of a line & \mbox{\S\ref{sec:example}} & \mbox{\hyperref[nt:Tn]{p.~\pageref*{nt:Tn}}} \\
+\(B\) & Cost of the lines & \mbox{\S\ref{sec:example}} & \mbox{\hyperref[nt:Abound]{p.~\pageref*{nt:Abound}}} \\
+\(N_L,\ \mathcal E_L,\ d_L\) & Population, additive energy and difference multiplicity of a shell & \mbox{\S\ref{sec:example}} & \mbox{\hyperref[nt:npoints]{p.~\pageref*{nt:npoints}}} \\
+\(X_L,\ r_L\) & Shell bound and number of participating lines & \mbox{\S\ref{sec:example}} & \mbox{\hyperref[nt:XL]{p.~\pageref*{nt:XL}}} \\
+\(\mathcal K_N\) & Fej\'er kernel of order $N$ & \mbox{\S\ref{sec:example}} & \mbox{\hyperref[nt:KN]{p.~\pageref*{nt:KN}}} \\
+\(\epsilon_j\) & Digits of an element of the Riesz spectrum & \mbox{\S\ref{sec:example}} & \mbox{\hyperref[nt:digits]{p.~\pageref*{nt:digits}}} \\
+\(A\) & Bound in the line condition & \mbox{\S\ref{sec:example}} & \mbox{\hyperref[nt:Abound]{p.~\pageref*{nt:Abound}}} \\
+\(h_*\) & Column free of a vertical line & \mbox{\S\ref{sec:example}} & \mbox{\hyperref[nt:hstar]{p.~\pageref*{nt:hstar}}} \\
+\(N_0\) & Number of lines reaching the shell & \mbox{\S\ref{sec:example}} & \mbox{\hyperref[nt:Nzero]{p.~\pageref*{nt:Nzero}}} \\
+\(n\) & Number of column points in the remainder & \mbox{\S\ref{sec:example}} & \mbox{\hyperref[nt:npoints]{p.~\pageref*{nt:npoints}}} \\
+\(\widehat\omega\) & Fourier coefficients of the Riesz product & \mbox{\S\ref{sec:example}} & \mbox{\hyperref[nt:omegahat]{p.~\pageref*{nt:omegahat}}} \\
+\(\widehat\Theta\) & Fourier coefficients of the profile & \mbox{\S\ref{sec:example}} & \mbox{\hyperref[nt:q]{p.~\pageref*{nt:q}}} \\
+\end{longtable}
+
+\end{document}
